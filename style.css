@@ -40,8 +40,8 @@ th{background:var(--panel2);color:var(--gold)}
 .answer-button:disabled{opacity:.75;cursor:default}
 .answer-button.benar{background:#14532d;border-color:var(--ok)}
 .answer-button.salah{background:#7f1d1d;border-color:var(--bad)}
-#feedback{font-weight:600}
-#feedback .penjelasan{font-weight:400;color:var(--muted)}
+#hasil-jawaban{font-weight:600}
+#hasil-jawaban .penjelasan{font-weight:400;color:var(--muted)}
 .progress{height:.6rem;background:#0f172a;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
 .progress>div{height:100%;background:var(--gold2);width:0;transition:width .3s}
 .pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem}
@@ -122,28 +122,6 @@ html[data-tema="terang"] .hero-teks h2{color:#fff}
 button,a,input,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .btn{min-height:44px}
 .toolbar button{min-height:40px}
-
-/* Panel feedback di bawah halaman */
-.panel-feedback{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.2rem;margin:2rem auto;max-width:880px}
-.panel-feedback h2{margin-top:0}
-.feedback-bintang{display:flex;gap:.35rem;margin:.6rem 0 .2rem}
-.tombol-bintang{background:transparent;border:1px solid var(--line);border-radius:10px;min-width:48px;min-height:48px;font-size:1.6rem;line-height:1;color:var(--muted);cursor:pointer}
-.tombol-bintang.aktif{color:var(--gold);border-color:var(--gold2)}
-.feedback-label{display:block;font-weight:600;margin:.9rem 0 .35rem}
-.panel-feedback select,.panel-feedback input[type="text"],.panel-feedback textarea{width:100%;box-sizing:border-box;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;font:inherit}
-.panel-feedback select{min-height:48px}
-.tombol-bintang:focus-visible,.panel-feedback select:focus-visible,.panel-feedback input:focus-visible,.panel-feedback textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
-
-/* Daftar feedback terkirim */
-.daftar-feedback{margin-top:0}
-.catatan-feedback{color:var(--muted);font-size:.92rem}
-.list-feedback{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem}
-.item-feedback{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
-.kepala-feedback{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;justify-content:space-between}
-.bintang-feedback{color:var(--gold);letter-spacing:.1em}
-.meta-feedback{color:var(--muted);font-size:.88rem;margin:.25rem 0}
-.saran-feedback{margin:.4rem 0 .7rem;overflow-wrap:anywhere}
-.btn-hapus-feedback{min-height:44px;padding:.45rem .9rem;font-size:.92rem}
 
 /* Pembelajaran Mendalam */
 .pembelajaran-mendalam{border:2px solid var(--gold2);border-radius:14px;padding:1.1rem 1.2rem;background:linear-gradient(160deg,var(--panel),var(--panel2))}
