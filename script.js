@@ -51,7 +51,17 @@ var questions=[
  {q:"VOC dibubarkan pada akhir abad ke-18 terutama karena?",a:["Kalah perang","Korupsi dan utang besar","Kehabisan rempah","Dilarang raja Jawa"],c:1,e:"VOC bangkrut akibat korupsi, biaya perang, dan utang yang menumpuk."},
  {q:"Sistem Tanam Paksa (Cultuurstelsel) diterapkan pada masa?",a:["Daendels","Raffles","Van den Bosch","J.P. Coen"],c:2,e:"Van den Bosch menerapkan Tanam Paksa mulai 1830."},
  {q:"Politik Etis pada awal abad ke-20 meliputi bidang?",a:["Irigasi, emigrasi, edukasi","Perdagangan, militer, pajak","Industri, tambang, pelayaran","Agama, adat, bahasa"],c:0,e:"Tiga bidang Politik Etis: irigasi, emigrasi (transmigrasi), dan edukasi."},
- {q:"Pernyataan yang benar tentang Sumpah Palapa adalah?",a:["Tertulis lengkap di prasasti sezaman","Dikenal dari kitab Pararaton yang ditulis kemudian","Diumumkan Hayam Wuruk","Isinya janji membangun Borobudur"],c:1,e:"Sumpah Palapa dikenal dari Pararaton, sumber yang ditulis sesudah masa Gajah Mada, jadi perlu dibaca kritis."}
+ {q:"Pernyataan yang benar tentang Sumpah Palapa adalah?",a:["Tertulis lengkap di prasasti sezaman","Dikenal dari kitab Pararaton yang ditulis kemudian","Diumumkan Hayam Wuruk","Isinya janji membangun Borobudur"],c:1,e:"Sumpah Palapa dikenal dari Pararaton, sumber yang ditulis sesudah masa Gajah Mada, jadi perlu dibaca kritis."},
+ {q:"Situs Sangiran terkenal karena temuan?",a:["Prasasti Yupa","Fosil Homo erectus","Nekara perunggu","Candi Buddha"],c:1,e:"Sangiran kaya fosil manusia purba Homo erectus dan hewan purba."},
+ {q:"Perubahan terbesar pada masa Neolitikum adalah?",a:["Mengenal tulisan","Bertani dan tinggal menetap","Membuat kapal layar","Memonopoli rempah"],c:1,e:"Revolusi pertanian membuat manusia menetap dan membentuk perkampungan."},
+ {q:"Pemberontakan PETA di Blitar pada 1945 dipimpin oleh?",a:["Supriyadi","Pattimura","Diponegoro","Antasari"],c:0,e:"Supriyadi memimpin pemberontakan PETA di Blitar, Februari 1945."},
+ {q:"Perang Jawa 1825-1830 dipimpin oleh?",a:["Sultan Agung","Pangeran Diponegoro","Tuanku Imam Bonjol","Sisingamangaraja XII"],c:1,e:"Perang Jawa dipimpin Pangeran Diponegoro dan berakhir pada 1830."},
+ {q:"Organisasi modern pertama bangsa Indonesia yang berdiri 20 Mei 1908 adalah?",a:["Sarekat Islam","Indische Partij","Budi Utomo","PNI"],c:2,e:"Budi Utomo didirikan 20 Mei 1908; tanggalnya Hari Kebangkitan Nasional."},
+ {q:"Partai pertama yang terang-terangan bertujuan kemerdekaan adalah?",a:["Indische Partij","Budi Utomo","Jong Java","Taman Siswa"],c:0,e:"Indische Partij didirikan tiga serangkai pada 1912."},
+ {q:"Sumpah Pemuda diikrarkan pada?",a:["20 Mei 1908","28 Oktober 1928","1 Juni 1945","17 Agustus 1945"],c:1,e:"Kongres Pemuda II menghasilkan Sumpah Pemuda, 28 Oktober 1928."},
+ {q:"Romusha adalah?",a:["Tentara sukarela","Pekerja paksa masa Jepang","Organisasi pemuda","Polisi militer Jepang"],c:1,e:"Romusha pekerja paksa yang dimobilisasi Jepang untuk perang."},
+ {q:"BPUPKI bertugas terutama untuk?",a:["Memproklamasikan kemerdekaan","Merumuskan dasar negara dan UUD","Memimpin PETA","Berunding dengan Belanda"],c:1,e:"BPUPKI menyelidiki dan merumuskan persiapan kemerdekaan, termasuk dasar negara."},
+ {q:"Proklamasi kemerdekaan Indonesia dibacakan pada?",a:["15 Agustus 1945","16 Agustus 1945","17 Agustus 1945","1 Juni 1945"],c:2,e:"Soekarno membacakan Proklamasi pada 17 Agustus 1945 di Jakarta."}
 ];
 (function(){
   var quiz=document.getElementById("quiz");
