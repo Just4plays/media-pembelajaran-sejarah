@@ -1,0 +1,91 @@
+
+/* PENGATURAN DASAR */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: #f1f5f9;
+    line-height: 1.7;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #111827, #172554);
+    border-bottom: 3px solid #d4af37;
+}
+
+header h1 {
+    color: #facc15;
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+/* KONTEN */
+
+main {
+    max-width: 900px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+h2 {
+    color: #facc15;
+    border-left: 4px solid #d4af37;
+    padding-left: 12px;
+}
+
+/* KARTU MATERI */
+
+article {
+    background: #172033;
+    padding: 20px;
+    margin: 15px 0;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+article h3 {
+    color: #fbbf24;
+}
+
+article p {
+    color: #cbd5e1;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #050914;
+    color: #94a3b8;
+    border-top: 1px solid #334155;
+}
+
+/* TAMPILAN HP */
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    main {
+        padding: 20px 15px;
+    }
+}
