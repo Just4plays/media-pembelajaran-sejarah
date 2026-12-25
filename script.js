@@ -554,3 +554,123 @@ var HLH_SOAL_BAB=["hindu-buddha","hindu-buddha","hindu-buddha","hindu-buddha","h
     tampilTerbaik();
   }
 }catch(e){}})();
+
+/* ===== Feedback siswa di bawah semua halaman =====
+   KONFIGURASI TUJUAN FEEDBACK — guru cukup mengganti dua baris ini:
+   - whatsapp: nomor WhatsApp tujuan format internasional tanpa "+" dan tanpa spasi,
+     contoh "6281234567890". Kosongkan ("") bila tidak dipakai.
+   - email: alamat email tujuan, contoh "guru@sekolah.sch.id". Kosongkan bila tidak dipakai.
+   Bila keduanya kosong, feedback tetap tersimpan di perangkat siswa dan pesannya
+   bisa disalin untuk dikirim manual — tidak ada data yang hilang diam-diam. */
+var HLH_FEEDBACK_TUJUAN={
+  whatsapp:"",
+  email:""
+};
+(function(){try{
+  var footer=document.querySelector("footer");
+  if(!footer||document.getElementById("panel-feedback"))return;
+  var berkas=location.pathname.split("/").pop()||"index.html";
+  var babSekarang=(typeof HLH_BAB!=="undefined"&&HLH_BAB[berkas])?HLH_BAB[berkas].nama:"Umum";
+  var bintang=0;
+  var labelBintang=["","Sangat kurang 😖","Kurang 🙁","Cukup 😐","Bagus 🙂","Sangat bagus 🤩"];
+
+  var panel=document.createElement("section");
+  panel.id="panel-feedback";panel.className="panel-feedback";
+  panel.setAttribute("aria-labelledby","judul-feedback");
+  var opsiBab='<option value="Umum">Umum (seluruh web)</option>';
+  if(typeof HLH_BAB!=="undefined"){
+    Object.keys(HLH_BAB).forEach(function(k){
+      var nama=HLH_BAB[k].nama;
+      opsiBab+='<option value="'+nama+'"'+(nama===babSekarang?" selected":"")+">"+nama+"</option>";
+    });
+  }
+  panel.innerHTML=
+    '<h2 id="judul-feedback">💬 Feedback untuk Guru</h2>'+
+    "<p>Bagaimana materi di web ini menurutmu? Penilaian dan saranmu membantu guru memperbaikinya.</p>"+
+    '<div class="feedback-bintang" role="group" aria-label="Penilaian kepuasan 1 sampai 5 bintang"></div>'+
+    '<p id="feedback-label-bintang" aria-live="polite">Ketuk bintang untuk menilai.</p>'+
+    '<label class="feedback-label" for="feedback-bab">Bab yang dibahas</label>'+
+    '<select id="feedback-bab">'+opsiBab+"</select>"+
+    '<label class="feedback-label" for="feedback-nama">Nama dan kelas (boleh kosong)</label>'+
+    '<input id="feedback-nama" type="text" maxlength="60" placeholder="Contoh: Sinta, X E 2" autocomplete="name">'+
+    '<label class="feedback-label" for="feedback-saran">Saran atau bagian yang membingungkan</label>'+
+    '<textarea id="feedback-saran" rows="3" maxlength="500" placeholder="Contoh: Penjelasan Tanam Paksa sudah jelas, tapi kuisnya kurang banyak."></textarea>'+
+    '<div class="kontrol"><button type="button" class="btn" id="feedback-kirim">Kirim Feedback</button></div>'+
+    '<p id="feedback-status" aria-live="polite"></p>';
+
+  var wadahBintang=panel.querySelector(".feedback-bintang");
+  var labelEl=panel.querySelector("#feedback-label-bintang");
+  var tombolBintang=[];
+  for(var i=1;i<=5;i++)(function(n){
+    var b=document.createElement("button");
+    b.type="button";b.className="tombol-bintang";b.textContent="★";
+    b.setAttribute("aria-label","Nilai "+n+" dari 5: "+labelBintang[n]);
+    b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",function(){
+      bintang=n;
+      tombolBintang.forEach(function(t,j){
+        t.classList.toggle("aktif",j<n);
+        t.setAttribute("aria-pressed",j<n?"true":"false");
+      });
+      labelEl.textContent="Penilaianmu: "+n+" dari 5 — "+labelBintang[n];
+    });
+    tombolBintang.push(b);wadahBintang.appendChild(b);
+  })(i);
+
+  footer.parentNode.insertBefore(panel,footer);
+
+  var statusEl=panel.querySelector("#feedback-status");
+  panel.querySelector("#feedback-kirim").addEventListener("click",function(){
+    var bab=panel.querySelector("#feedback-bab").value;
+    var nama=panel.querySelector("#feedback-nama").value.trim();
+    var saran=panel.querySelector("#feedback-saran").value.trim();
+    if(!bintang&&!saran){
+      statusEl.textContent="Isi dulu bintang penilaian atau kolom saran, ya.";
+      return;
+    }
+    var tersimpan=hlhAmbil("hlh-feedback",[]);
+    tersimpan.push({waktu:new Date().toISOString(),halaman:berkas,bab:bab,bintang:bintang,nama:nama,saran:saran});
+    hlhSimpan("hlh-feedback",tersimpan);
+
+    var pesan="Feedback Media Pembelajaran Sejarah\n"+
+      "Bab: "+bab+"\n"+
+      "Penilaian: "+(bintang?bintang+"/5 ("+labelBintang[bintang]+")":"-")+"\n"+
+      (nama?"Dari: "+nama+"\n":"")+
+      "Saran: "+(saran||"-");
+
+    var wa=(HLH_FEEDBACK_TUJUAN.whatsapp||"").replace(/[^0-9]/g,"");
+    var email=(HLH_FEEDBACK_TUJUAN.email||"").trim();
+    var tujuan="";
+    if(wa){window.open("https://wa.me/"+wa+"?text="+encodeURIComponent(pesan),"_blank");tujuan="WhatsApp guru terbuka — tinggal ketuk Kirim di sana.";}
+    else if(email){location.href="mailto:"+email+"?subject="+encodeURIComponent("Feedback Media Pembelajaran Sejarah")+"&body="+encodeURIComponent(pesan);tujuan="Aplikasi email terbuka — tinggal ketuk Kirim di sana.";}
+
+    panel.innerHTML=
+      '<h2 id="judul-feedback">🙏 Terima kasih!</h2>'+
+      "<p>Feedbackmu sudah tercatat"+(tujuan?" dan "+tujuan:" di perangkat ini")+"</p>"+
+      "<p>Total feedback tersimpan di perangkat ini: <strong>"+tersimpan.length+"</strong>.</p>"+
+      (tujuan?"":"<p>Tujuan pengiriman belum diatur guru, jadi salin pesan di bawah ini dan kirim manual ke gurumu agar sampai.</p>")+
+      '<label class="feedback-label" for="feedback-pesan">Pesan feedbackmu</label>'+
+      '<textarea id="feedback-pesan" rows="5" readonly></textarea>'+
+      '<div class="kontrol"><button type="button" class="btn" id="feedback-salin">Salin Pesan</button>'+
+      '<button type="button" class="btn" id="feedback-lagi">Kirim Feedback Lain</button></div>'+
+      '<p id="feedback-status2" aria-live="polite"></p>';
+    panel.querySelector("#feedback-pesan").value=pesan;
+    panel.querySelector("#feedback-salin").addEventListener("click",function(){
+      var kotak=panel.querySelector("#feedback-pesan");
+      kotak.select();
+      var ok=false;
+      try{ok=document.execCommand("copy");}catch(e){}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(pesan).then(function(){
+          panel.querySelector("#feedback-status2").textContent="Pesan tersalin. Tempel di WhatsApp atau email gurumu.";
+        },function(){
+          panel.querySelector("#feedback-status2").textContent=ok?"Pesan tersalin.":"Salin manual teks di kotak di atas, ya.";
+        });
+      }else{
+        panel.querySelector("#feedback-status2").textContent=ok?"Pesan tersalin. Tempel di WhatsApp atau email gurumu.":"Salin manual teks di kotak di atas, ya.";
+      }
+    });
+    panel.querySelector("#feedback-lagi").addEventListener("click",function(){location.reload();});
+    panel.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+}catch(e){}})();

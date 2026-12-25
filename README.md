@@ -19,3 +19,9 @@ Media pembelajaran interaktif Sejarah Indonesia untuk siswa SMA.
 Buka `index.html` di peramban, atau aktifkan GitHub Pages dari branch `main`.
 Fakta dan legenda dibedakan secara visual di dalam materi.
 Fitur interaktif lain: pencarian global subbab di beranda, penanda progres per bab, mode terang/gelap, dan ukuran huruf — semuanya tersimpan di perangkat siswa (localStorage), tanpa akun dan tanpa pelacakan.
+
+## Feedback siswa
+Di bawah semua halaman ada panel feedback: penilaian bintang 1–5, pilihan bab, nama/kelas (opsional), dan kolom saran.
+Tujuan pengiriman diatur di satu tempat, konstanta `HLH_FEEDBACK_TUJUAN` di `script.js`:
+isi `whatsapp` dengan nomor format internasional tanpa "+" (contoh `"6281234567890"`) atau `email` dengan alamat tujuan.
+Bila keduanya kosong, feedback tersimpan di perangkat siswa dan pesannya bisa disalin untuk dikirim manual ke guru.

@@ -122,3 +122,14 @@ html[data-tema="terang"] .hero-teks h2{color:#fff}
 button,a,input,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .btn{min-height:44px}
 .toolbar button{min-height:40px}
+
+/* Panel feedback di bawah halaman */
+.panel-feedback{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.2rem;margin:2rem auto;max-width:880px}
+.panel-feedback h2{margin-top:0}
+.feedback-bintang{display:flex;gap:.35rem;margin:.6rem 0 .2rem}
+.tombol-bintang{background:transparent;border:1px solid var(--line);border-radius:10px;min-width:48px;min-height:48px;font-size:1.6rem;line-height:1;color:var(--muted);cursor:pointer}
+.tombol-bintang.aktif{color:var(--gold);border-color:var(--gold2)}
+.feedback-label{display:block;font-weight:600;margin:.9rem 0 .35rem}
+.panel-feedback select,.panel-feedback input[type="text"],.panel-feedback textarea{width:100%;box-sizing:border-box;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem;font:inherit}
+.panel-feedback select{min-height:48px}
+.tombol-bintang:focus-visible,.panel-feedback select:focus-visible,.panel-feedback input:focus-visible,.panel-feedback textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
