@@ -1,6 +1,6 @@
 # media-pembelajaran-sejarah
 
-Media pembelajaran interaktif Sejarah Indonesia untuk siswa SMA.
+Media pembelajaran interaktif Sejarah Indonesia Kelas X dan Sejarah Tingkat Lanjut Kelas XI (Fase F) untuk siswa SMA, selaras Pembelajaran Mendalam (berkesadaran, bermakna, menggembirakan).
 
 ## Isi
 - `index.html` — halaman utama dengan pencarian & filter materi
@@ -10,9 +10,18 @@ Media pembelajaran interaktif Sejarah Indonesia untuk siswa SMA.
 - `materi-kolonialisme.html` — Bab 4 kolonialisme diperdalam, 7 subbab + tabel perlawanan daerah + tujuan, ringkasan, latihan, glosarium
 - `materi-pergerakan-nasional.html` — Bab 5 pergerakan nasional, 7 subbab + tujuan, ringkasan, latihan, glosarium
 - `materi-pendudukan-jepang-proklamasi.html` — Bab 6 pendudukan Jepang dan Proklamasi, 7 subbab + tujuan, ringkasan, latihan, glosarium
-- `garis-waktu.html` — garis waktu interaktif (bisa disaring per zaman)
-- `latihan.html` — latihan interaktif: kartu kilat 30 istilah/tokoh, tebak tokoh dari petunjuk bertahap, urutkan 9 peristiwa, latihan acak per bab dengan skor terbaik
-- `kuis.html` — kuis 25 soal dengan umpan balik, penjelasan, dan skor
+- `tingkat-lanjut.html` — peta jalur Sejarah Tingkat Lanjut Kelas XI Fase F
+- `stl-konsep-historiografi.html` — TL Bab 1 konsep dasar, sumber, kritik sumber, historiografi, penelitian sejarah
+- `stl-peradaban-dunia.html` — TL Bab 2 peradaban-peradaban besar dunia
+- `stl-pemikiran-besar.html` — TL Bab 3 pemikiran besar dunia (Renaissance–Revolusi Industri)
+- `stl-revolusi-dunia.html` — TL Bab 4 revolusi-revolusi besar dunia
+- `stl-perang-dunia.html` — TL Bab 5 Perang Dunia I dan II, Liga Bangsa-Bangsa, PBB
+- `stl-perang-dingin.html` — TL Bab 6 Perang Dingin dan Gerakan Non-Blok
+- `stl-kontemporer.html` — TL Bab 7 dunia kontemporer abad ke-21 dan Indonesia
+- Tiap bab (Kelas X dan Tingkat Lanjut) berisi tujuan, subbab, tabel, kotak Pembelajaran Mendalam (pemantik, dimensi profil lulusan, mindful/meaningful/joyful, proyek, refleksi), ringkasan, latihan, glosarium
+- `garis-waktu.html` — garis waktu interaktif Indonesia & dunia (bisa disaring per zaman)
+- `latihan.html` — latihan interaktif: kartu kilat 44 istilah/tokoh, tebak tokoh 12 dari petunjuk bertahap, urutkan 12 peristiwa Indonesia-dunia, latihan acak per bab dengan skor terbaik
+- `kuis.html` — kuis 40 soal (25 Kelas X + 15 Tingkat Lanjut) dengan umpan balik, penjelasan, dan skor
 - `style.css`, `script.js` — tampilan responsif dan logika interaktif
 
 ## Cara membuka

@@ -12,7 +12,7 @@
     var tampil=0;
     cards.forEach(function(c){
       var cocokTeks=c.textContent.toLowerCase().indexOf(q)>-1;
-      var cocokFilter=f==="semua"||c.getAttribute("data-materi")===f;
+      var cocokFilter=f==="semua"||c.getAttribute("data-materi")===f||c.getAttribute("data-jalur")===f;
       var show=cocokTeks&&cocokFilter;
       c.style.display=show?"":"none";
       if(show)tampil++;
@@ -61,7 +61,22 @@ var questions=[
  {q:"Sumpah Pemuda diikrarkan pada?",a:["20 Mei 1908","28 Oktober 1928","1 Juni 1945","17 Agustus 1945"],c:1,e:"Kongres Pemuda II menghasilkan Sumpah Pemuda, 28 Oktober 1928."},
  {q:"Romusha adalah?",a:["Tentara sukarela","Pekerja paksa masa Jepang","Organisasi pemuda","Polisi militer Jepang"],c:1,e:"Romusha pekerja paksa yang dimobilisasi Jepang untuk perang."},
  {q:"BPUPKI bertugas terutama untuk?",a:["Memproklamasikan kemerdekaan","Merumuskan dasar negara dan UUD","Memimpin PETA","Berunding dengan Belanda"],c:1,e:"BPUPKI menyelidiki dan merumuskan persiapan kemerdekaan, termasuk dasar negara."},
- {q:"Proklamasi kemerdekaan Indonesia dibacakan pada?",a:["15 Agustus 1945","16 Agustus 1945","17 Agustus 1945","1 Juni 1945"],c:2,e:"Soekarno membacakan Proklamasi pada 17 Agustus 1945 di Jakarta."}
+ {q:"Proklamasi kemerdekaan Indonesia dibacakan pada?",a:["15 Agustus 1945","16 Agustus 1945","17 Agustus 1945","1 Juni 1945"],c:2,e:"Soekarno membacakan Proklamasi pada 17 Agustus 1945 di Jakarta."},
+ {q:"Kritik eksternal dalam penelitian sejarah bertujuan menguji?",a:["Isi keterangan sumber","Keaslian fisik sumber","Jumlah halaman sumber","Harga sumber"],c:1,e:"Kritik eksternal menguji keaslian bahan, tulisan, dan asal-usul sumber; kritik internal menguji isinya."},
+ {q:"Sumber primer adalah sumber yang?",a:["Ditulis sejarawan modern","Dibuat sezaman atau oleh saksi langsung","Selalu berupa buku","Tidak perlu dikritik"],c:1,e:"Sumber primer dekat dengan peristiwa: prasasti, arsip, foto sezaman, kesaksian pelaku."},
+ {q:"Tulisan paku (cuneiform) dikembangkan oleh peradaban?",a:["Mesir Kuno","Mesopotamia","Yunani","Romawi"],c:1,e:"Bangsa Sumeria di Mesopotamia mengembangkan tulisan paku di lempeng tanah liat."},
+ {q:"Demokrasi awal berkembang di kota-negara?",a:["Sparta","Athena","Roma","Babilonia"],c:1,e:"Athena mengembangkan demokrasi awal, meski hanya untuk warga laki-laki merdeka."},
+ {q:"Merkantilisme mendorong bangsa Eropa untuk?",a:["Menghapus koloni","Menguasai koloni dan monopoli dagang","Membebaskan perdagangan","Menghentikan pelayaran"],c:1,e:"Merkantilisme menganggap kekayaan negara dari timbunan emas; koloni dan monopoli jadi alatnya, termasuk VOC di Nusantara."},
+ {q:"Gagasan pemisahan kekuasaan (trias politica) dikemukakan oleh?",a:["Voltaire","Rousseau","Montesquieu","Locke"],c:2,e:"Montesquieu mengusulkan kekuasaan dibagi legislatif, eksekutif, dan yudikatif."},
+ {q:"Revolusi Industri bermula di negara?",a:["Prancis","Jerman","Inggris","Amerika Serikat"],c:2,e:"Mesin uap dan pabrik tekstil pertama berkembang di Inggris abad ke-18."},
+ {q:"Semboyan Revolusi Prancis adalah?",a:["Merdeka atau mati","Kebebasan, kesetaraan, persaudaraan","Tanah, roti, perdamaian","Satu bangsa satu bahasa"],c:1,e:"Liberté, Égalité, Fraternité menjadi semboyan Revolusi Prancis 1789."},
+ {q:"Revolusi Rusia 1917 melahirkan negara?",a:["Republik Prancis","Uni Soviet","Jerman Timur","Tiongkok"],c:1,e:"Kaum Bolshevik pimpinan Lenin merebut kekuasaan dan Uni Soviet terbentuk."},
+ {q:"Republik Rakyat Tiongkok berdiri pada tahun?",a:["1911","1928","1945","1949"],c:3,e:"Sesudah perang saudara panjang, Republik Rakyat Tiongkok dinyatakan pada 1949."},
+ {q:"Pemicu langsung Perang Dunia I adalah?",a:["Serangan ke Pearl Harbor","Pembunuhan putra mahkota Austria-Hungaria di Sarajevo","Runtuhnya Tembok Berlin","Krisis Rudal Kuba"],c:1,e:"Pembunuhan di Sarajevo 1914 menyeret aliansi Eropa masuk perang."},
+ {q:"PBB didirikan pada tahun?",a:["1919","1939","1945","1955"],c:2,e:"Perserikatan Bangsa-Bangsa berdiri pada 1945, belajar dari kegagalan Liga Bangsa-Bangsa."},
+ {q:"Perang Dingin adalah persaingan antara?",a:["Inggris dan Prancis","Amerika Serikat dan Uni Soviet","Jerman dan Jepang","India dan Tiongkok"],c:1,e:"Dua adikuasa berebut pengaruh tanpa perang langsung, 1947–1991."},
+ {q:"Konferensi Asia-Afrika 1955 diselenggarakan di kota?",a:["Jakarta","Bandung","Yogyakarta","Surabaya"],c:1,e:"KAA di Bandung melahirkan Dasasila Bandung dan semangat Non-Blok."},
+ {q:"Reformasi Indonesia yang mengakhiri Orde Baru terjadi pada tahun?",a:["1966","1989","1998","2004"],c:2,e:"Krisis ekonomi dan tuntutan perubahan memuncak pada Reformasi 1998."}
 ];
 (function(){try{
   var quiz=document.getElementById("quiz");
@@ -159,7 +174,14 @@ var HLH_BAB={
  "materi-islam.html":{id:"islam",nama:"Bab 3 Islam"},
  "materi-kolonialisme.html":{id:"kolonialisme",nama:"Bab 4 Kolonialisme"},
  "materi-pergerakan-nasional.html":{id:"pergerakan",nama:"Bab 5 Pergerakan Nasional"},
- "materi-pendudukan-jepang-proklamasi.html":{id:"proklamasi",nama:"Bab 6 Jepang & Proklamasi"}
+ "materi-pendudukan-jepang-proklamasi.html":{id:"proklamasi",nama:"Bab 6 Jepang & Proklamasi"},
+ "stl-konsep-historiografi.html":{id:"stl-konsep",nama:"TL Bab 1 Konsep & Historiografi"},
+ "stl-peradaban-dunia.html":{id:"stl-peradaban",nama:"TL Bab 2 Peradaban Dunia"},
+ "stl-pemikiran-besar.html":{id:"stl-pemikiran",nama:"TL Bab 3 Pemikiran Besar"},
+ "stl-revolusi-dunia.html":{id:"stl-revolusi",nama:"TL Bab 4 Revolusi Dunia"},
+ "stl-perang-dunia.html":{id:"stl-perang-dunia",nama:"TL Bab 5 Perang Dunia"},
+ "stl-perang-dingin.html":{id:"stl-perang-dingin",nama:"TL Bab 6 Perang Dingin"},
+ "stl-kontemporer.html":{id:"stl-kontemporer",nama:"TL Bab 7 Kontemporer"}
 };
 (function(){try{
   var progres=hlhAmbil("hlh-progres",{});
@@ -260,7 +282,42 @@ var HLH_BAB={
    ["Bab 6 Jepang & Proklamasi","6.4 Perlawanan terhadap Jepang","materi-pendudukan-jepang-proklamasi.html#jp-4","supriyadi blitar aceh"],
    ["Bab 6 Jepang & Proklamasi","6.5 Janji Kemerdekaan, BPUPKI, dan PPKI","materi-pendudukan-jepang-proklamasi.html#jp-5","pancasila 1 juni piagam jakarta"],
    ["Bab 6 Jepang & Proklamasi","6.6 Kekalahan Jepang dan Rengasdengklok","materi-pendudukan-jepang-proklamasi.html#jp-6","pemuda soekarno hatta"],
-   ["Bab 6 Jepang & Proklamasi","6.7 Proklamasi 17 Agustus 1945","materi-pendudukan-jepang-proklamasi.html#jp-7","teks proklamasi pegangsaan"]
+   ["Bab 6 Jepang & Proklamasi","6.7 Proklamasi 17 Agustus 1945","materi-pendudukan-jepang-proklamasi.html#jp-7","teks proklamasi pegangsaan"],
+   ["TL Bab 1 Konsep & Historiografi","1.1 Sejarah sebagai Ilmu: Diakronis dan Sinkronis","stl-konsep-historiografi.html#stl1-1","diakronis sinkronis sumber primer sekunder kritik historiografi heuristik triangulasi"],
+   ["TL Bab 1 Konsep & Historiografi","1.2 Sumber Sejarah: Primer dan Sekunder","stl-konsep-historiografi.html#stl1-2","diakronis sinkronis sumber primer sekunder kritik historiografi heuristik triangulasi"],
+   ["TL Bab 1 Konsep & Historiografi","1.3 Kritik Sumber: Eksternal dan Internal","stl-konsep-historiografi.html#stl1-3","diakronis sinkronis sumber primer sekunder kritik historiografi heuristik triangulasi"],
+   ["TL Bab 1 Konsep & Historiografi","1.4 Historiografi: Sejarah yang Ditulis Ulang","stl-konsep-historiografi.html#stl1-4","diakronis sinkronis sumber primer sekunder kritik historiografi heuristik triangulasi"],
+   ["TL Bab 1 Konsep & Historiografi","1.5 Penelitian Sejarah: Heuristik sampai Historiografi","stl-konsep-historiografi.html#stl1-5","diakronis sinkronis sumber primer sekunder kritik historiografi heuristik triangulasi"],
+   ["TL Bab 2 Peradaban Dunia","2.1 Lembah Sungai: Mesopotamia dan Mesir Kuno","stl-peradaban-dunia.html#stl2-1","mesopotamia mesir india tiongkok yunani romawi maya aztek inka peradaban"],
+   ["TL Bab 2 Peradaban Dunia","2.2 India dan Tiongkok Kuno","stl-peradaban-dunia.html#stl2-2","mesopotamia mesir india tiongkok yunani romawi maya aztek inka peradaban"],
+   ["TL Bab 2 Peradaban Dunia","2.3 Yunani Kuno: Demokrasi dan Filsafat","stl-peradaban-dunia.html#stl2-3","mesopotamia mesir india tiongkok yunani romawi maya aztek inka peradaban"],
+   ["TL Bab 2 Peradaban Dunia","2.4 Romawi: Hukum, Jalan, dan Kekaisaran","stl-peradaban-dunia.html#stl2-4","mesopotamia mesir india tiongkok yunani romawi maya aztek inka peradaban"],
+   ["TL Bab 2 Peradaban Dunia","2.5 Amerika Kuno dan Kaitan dengan Nusantara","stl-peradaban-dunia.html#stl2-5","mesopotamia mesir india tiongkok yunani romawi maya aztek inka peradaban"],
+   ["TL Bab 3 Pemikiran Besar","3.1 Renaissance: Manusia Kembali ke Pusat","stl-pemikiran-besar.html#stl3-1","renaissance luther merkantilisme aufklarung pencerahan revolusi industri humanisme"],
+   ["TL Bab 3 Pemikiran Besar","3.2 Reformasi Gereja dan Perpecahan Eropa","stl-pemikiran-besar.html#stl3-2","renaissance luther merkantilisme aufklarung pencerahan revolusi industri humanisme"],
+   ["TL Bab 3 Pemikiran Besar","3.3 Merkantilisme: Emas, Rempah, dan Koloni","stl-pemikiran-besar.html#stl3-3","renaissance luther merkantilisme aufklarung pencerahan revolusi industri humanisme"],
+   ["TL Bab 3 Pemikiran Besar","3.4 Aufklarung: Akal, Hak, dan Kritik atas Raja","stl-pemikiran-besar.html#stl3-4","renaissance luther merkantilisme aufklarung pencerahan revolusi industri humanisme"],
+   ["TL Bab 3 Pemikiran Besar","3.5 Revolusi Industri: Mesin Mengubah Hidup","stl-pemikiran-besar.html#stl3-5","renaissance luther merkantilisme aufklarung pencerahan revolusi industri humanisme"],
+   ["TL Bab 4 Revolusi Dunia","4.1 Revolusi Amerika 1776","stl-revolusi-dunia.html#stl4-1","revolusi amerika prancis rusia tiongkok lenin mao napoleon"],
+   ["TL Bab 4 Revolusi Dunia","4.2 Revolusi Prancis 1789","stl-revolusi-dunia.html#stl4-2","revolusi amerika prancis rusia tiongkok lenin mao napoleon"],
+   ["TL Bab 4 Revolusi Dunia","4.3 Revolusi Rusia 1917","stl-revolusi-dunia.html#stl4-3","revolusi amerika prancis rusia tiongkok lenin mao napoleon"],
+   ["TL Bab 4 Revolusi Dunia","4.4 Revolusi Tiongkok 1911–1949","stl-revolusi-dunia.html#stl4-4","revolusi amerika prancis rusia tiongkok lenin mao napoleon"],
+   ["TL Bab 4 Revolusi Dunia","4.5 Revolusi Indonesia dalam Cermin Dunia","stl-revolusi-dunia.html#stl4-5","revolusi amerika prancis rusia tiongkok lenin mao napoleon"],
+   ["TL Bab 5 Perang Dunia","5.1 Sebab Perang Dunia I: Aliansi yang Saling Mengunci","stl-perang-dunia.html#stl5-1","perang dunia sarajevo versailles hitler holocaust pbb liga bangsa"],
+   ["TL Bab 5 Perang Dunia","5.2 Akhir PD I dan Liga Bangsa-Bangsa","stl-perang-dunia.html#stl5-2","perang dunia sarajevo versailles hitler holocaust pbb liga bangsa"],
+   ["TL Bab 5 Perang Dunia","5.3 Sebab dan Jalannya Perang Dunia II","stl-perang-dunia.html#stl5-3","perang dunia sarajevo versailles hitler holocaust pbb liga bangsa"],
+   ["TL Bab 5 Perang Dunia","5.4 PBB dan Tatanan Dunia Baru","stl-perang-dunia.html#stl5-4","perang dunia sarajevo versailles hitler holocaust pbb liga bangsa"],
+   ["TL Bab 5 Perang Dunia","5.5 Perang Dunia dan Kemerdekaan Indonesia","stl-perang-dunia.html#stl5-5","perang dunia sarajevo versailles hitler holocaust pbb liga bangsa"],
+   ["TL Bab 6 Perang Dingin","6.1 Dua Blok: Barat dan Timur","stl-perang-dingin.html#stl6-1","perang dingin nato warsawa korea vietnam kuba non blok bandung soviet"],
+   ["TL Bab 6 Perang Dingin","6.2 Krisis dan Perang Proksi","stl-perang-dingin.html#stl6-2","perang dingin nato warsawa korea vietnam kuba non blok bandung soviet"],
+   ["TL Bab 6 Perang Dingin","6.3 Perlombaan Antariksa dan Teknologi","stl-perang-dingin.html#stl6-3","perang dingin nato warsawa korea vietnam kuba non blok bandung soviet"],
+   ["TL Bab 6 Perang Dingin","6.4 Indonesia dan Gerakan Non-Blok","stl-perang-dingin.html#stl6-4","perang dingin nato warsawa korea vietnam kuba non blok bandung soviet"],
+   ["TL Bab 6 Perang Dingin","6.5 Runtuhnya Uni Soviet 1991","stl-perang-dingin.html#stl6-5","perang dingin nato warsawa korea vietnam kuba non blok bandung soviet"],
+   ["TL Bab 7 Kontemporer","7.1 Globalisasi: Dunia yang Saling Terhubung","stl-kontemporer.html#stl7-1","globalisasi reformasi 1998 digital kecerdasan buatan iklim kontemporer"],
+   ["TL Bab 7 Kontemporer","7.2 Reformasi 1998 dan Demokrasi Indonesia","stl-kontemporer.html#stl7-2","globalisasi reformasi 1998 digital kecerdasan buatan iklim kontemporer"],
+   ["TL Bab 7 Kontemporer","7.3 Revolusi Digital dan Kecerdasan Buatan","stl-kontemporer.html#stl7-3","globalisasi reformasi 1998 digital kecerdasan buatan iklim kontemporer"],
+   ["TL Bab 7 Kontemporer","7.4 Krisis Iklim dan Masa Depan Bumi","stl-kontemporer.html#stl7-4","globalisasi reformasi 1998 digital kecerdasan buatan iklim kontemporer"],
+   ["TL Bab 7 Kontemporer","7.5 Indonesia di Tengah Dunia","stl-kontemporer.html#stl7-5","globalisasi reformasi 1998 digital kecerdasan buatan iklim kontemporer"]
   ];
   input.addEventListener("input",function(){
     var q=input.value.trim().toLowerCase();
@@ -319,7 +376,21 @@ var HLH_KARTU=[
  ["proklamasi","PETA","Pembela Tanah Air, tentara sukarela bentukan Jepang; anggotanya kelak banyak jadi cikal bakal TNI."],
  ["proklamasi","BPUPKI","Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia, merumuskan dasar negara dan UUD."],
  ["proklamasi","Rengasdengklok","Peristiwa 16 Agustus 1945: pemuda membawa Soekarno-Hatta agar segera memproklamasikan kemerdekaan."],
- ["proklamasi","Proklamasi","Pernyataan kemerdekaan Indonesia dibacakan Soekarno pada 17 Agustus 1945 di Jakarta."]
+ ["proklamasi","Proklamasi","Pernyataan kemerdekaan Indonesia dibacakan Soekarno pada 17 Agustus 1945 di Jakarta."],
+ ["stl-konsep","Kritik sumber","Menguji sumber: eksternal menguji keaslian fisik, internal menguji isi dan keberpihakan."],
+ ["stl-konsep","Historiografi","Penulisan sejarah; tafsir berkembang mengikuti sumber dan pertanyaan baru."],
+ ["stl-peradaban","Mesopotamia","Peradaban lembah Tigris-Efrat: tulisan paku dan hukum Hammurabi."],
+ ["stl-peradaban","Athena","Kota-negara Yunani pelopor demokrasi awal, meski belum untuk semua orang."],
+ ["stl-pemikiran","Merkantilisme","Paham kekayaan negara dari emas; mendorong koloni dan monopoli seperti VOC."],
+ ["stl-pemikiran","Aufklarung","Pencerahan Eropa: akal, hak manusia, pemisahan kekuasaan."],
+ ["stl-revolusi","Revolusi Prancis","1789: kebebasan, kesetaraan, persaudaraan; monarki absolut runtuh."],
+ ["stl-revolusi","Bolshevik","Kelompok komunis pimpinan Lenin yang merebut kekuasaan Rusia pada 1917."],
+ ["stl-perang-dunia","Liga Bangsa-Bangsa","Organisasi damai sesudah PD I yang gagal mencegah PD II; pendahulu PBB."],
+ ["stl-perang-dunia","Holocaust","Pembunuhan massal jutaan orang Yahudi oleh Nazi; kejahatan kemanusiaan."],
+ ["stl-perang-dingin","Gerakan Non-Blok","Negara yang tidak memihak blok Barat/Timur; Indonesia ikut memeloporinya."],
+ ["stl-perang-dingin","Tembok Berlin","Pembatas Berlin Barat-Timur 1961–1989, simbol Perang Dingin."],
+ ["stl-kontemporer","Reformasi 1998","Perubahan besar Indonesia menuju demokrasi sesudah Orde Baru."],
+ ["stl-kontemporer","Globalisasi","Saling terhubungnya dunia lewat perdagangan, informasi, dan teknologi."]
 ];
 (function(){try{
   var kartu=document.getElementById("kartu");
@@ -364,7 +435,11 @@ var HLH_TOKOH=[
  {nama:"Soekarno",petunjuk:["Aku mendirikan PNI pada 1927 dan pernah dibuang ke Ende dan Bengkulu.","Pada 1 Juni 1945 aku menyampaikan gagasan Pancasila di sidang BPUPKI.","Aku membacakan teks Proklamasi pada 17 Agustus 1945."],pilihan:["Mohammad Hatta","Soekarno","Sutan Sjahrir","Tan Malaka"]},
  {nama:"Cut Nyak Dien",petunjuk:["Aku perempuan pejuang dari Aceh.","Aku melanjutkan perlawanan setelah suamiku, Teuku Umar, gugur.","Aku ditangkap Belanda pada 1905 dan dibuang ke Sumedang."],pilihan:["Cut Nyak Dien","Raden Ajeng Kartini","Dewi Sartika","Nyi Ageng Serang"]},
  {nama:"Hayam Wuruk",petunjuk:["Aku raja Majapahit yang memerintah paling lama.","Mahapatihku bernama Gajah Mada.","Pada masaku Majapahit mencapai puncak kejayaan."],pilihan:["Raden Wijaya","Kertanegara","Hayam Wuruk","Jayanegara"]},
- {nama:"Mohammad Hatta",petunjuk:["Aku ikut mendirikan Perhimpunan Indonesia di Belanda.","Aku dibawa pemuda ke Rengasdengklok bersama Soekarno.","Aku wakil presiden pertama dan dikenal sebagai Bapak Koperasi."],pilihan:["Mohammad Hatta","Ki Hajar Dewantara","Wahidin Sudirohusodo","Soepomo"]}
+ {nama:"Mohammad Hatta",petunjuk:["Aku ikut mendirikan Perhimpunan Indonesia di Belanda.","Aku dibawa pemuda ke Rengasdengklok bersama Soekarno.","Aku wakil presiden pertama dan dikenal sebagai Bapak Koperasi."],pilihan:["Mohammad Hatta","Ki Hajar Dewantara","Wahidin Sudirohusodo","Soepomo"]},
+ {nama:"Leonardo da Vinci",petunjuk:["Aku seniman dan ilmuwan Italia masa Renaissance.","Lukisanku yang paling terkenal adalah Mona Lisa.","Aku juga merancang mesin terbang jauh sebelum pesawat ada."],pilihan:["Leonardo da Vinci","Michelangelo","Galileo Galilei","Isaac Newton"]},
+ {nama:"Abraham Lincoln",petunjuk:["Aku presiden Amerika Serikat masa Perang Saudara.","Aku menghapus perbudakan di Amerika.","Pidatoku di Gettysburg sangat terkenal."],pilihan:["George Washington","Abraham Lincoln","Thomas Jefferson","Theodore Roosevelt"]},
+ {nama:"Mahatma Gandhi",petunjuk:["Aku memimpin perjuangan kemerdekaan India tanpa kekerasan.","Aku memimpin Pawai Garam pada 1930.","Julukanku adalah Bapak Bangsa India."],pilihan:["Jawaharlal Nehru","Mahatma Gandhi","Rabindranath Tagore","Sardar Patel"]},
+ {nama:"Marie Curie",petunjuk:["Aku ilmuwan perempuan perintis penelitian radioaktivitas.","Aku meraih Hadiah Nobel dua kali di bidang berbeda.","Unsur polonium dan radium kutemukan bersama suamiku."],pilihan:["Marie Curie","Ada Lovelace","Rosalind Franklin","Florence Nightingale"]}
 ];
 (function(){try{
   var wadah=document.getElementById("tokoh-petunjuk");
@@ -429,10 +504,13 @@ var HLH_URUT=[
  ["Raden Wijaya mendirikan Majapahit","1293 M"],
  ["Portugis merebut Malaka","1511"],
  ["VOC didirikan","1602"],
+ ["Revolusi Prancis meletus","1789"],
  ["Tanam Paksa mulai diterapkan","1830"],
  ["Budi Utomo didirikan","20 Mei 1908"],
+ ["Perang Dunia I dimulai","1914"],
  ["Sumpah Pemuda diikrarkan","28 Oktober 1928"],
- ["Proklamasi kemerdekaan Indonesia","17 Agustus 1945"]
+ ["Proklamasi kemerdekaan Indonesia","17 Agustus 1945"],
+ ["Tembok Berlin runtuh","1989"]
 ];
 (function(){try{
   var daftarEl=document.getElementById("urut-daftar");
@@ -491,7 +569,7 @@ var HLH_URUT=[
 }catch(e){}})();
 
 /* Latihan acak per bab (bank soal sama dengan kuis) */
-var HLH_SOAL_BAB=["hindu-buddha","hindu-buddha","hindu-buddha","hindu-buddha","hindu-buddha","hindu-buddha","praaksara","praaksara","islam","islam","islam","kolonialisme","kolonialisme","kolonialisme","hindu-buddha","praaksara","praaksara","proklamasi","kolonialisme","pergerakan","pergerakan","pergerakan","proklamasi","proklamasi","proklamasi"];
+var HLH_SOAL_BAB=["hindu-buddha","hindu-buddha","hindu-buddha","hindu-buddha","hindu-buddha","hindu-buddha","praaksara","praaksara","islam","islam","islam","kolonialisme","kolonialisme","kolonialisme","hindu-buddha","praaksara","praaksara","proklamasi","kolonialisme","pergerakan","pergerakan","pergerakan","proklamasi","proklamasi","proklamasi","stl-konsep","stl-konsep","stl-peradaban","stl-peradaban","stl-pemikiran","stl-pemikiran","stl-pemikiran","stl-revolusi","stl-revolusi","stl-revolusi","stl-perang-dunia","stl-perang-dunia","stl-perang-dingin","stl-perang-dingin","stl-kontemporer"];
 (function(){try{
   var mulaiBtn=document.getElementById("latihan-mulai");
   if(!mulaiBtn||typeof questions==="undefined")return;
