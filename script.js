@@ -664,7 +664,7 @@ var HLH_FEEDBACK_TUJUAN={
   }
   panel.innerHTML=
     '<h2 id="judul-feedback">💬 Feedback untuk Guru</h2>'+
-    "<p>Bagaimana materi di web ini menurutmu? Penilaian dan saranmu membantu guru memperbaikinya.</p>"+
+    "<p>Bagaimana materi di web ini menurutmu? Penilaian dan saranmu membantu guru memperbaikinya. Feedback yang kamu kirim langsung tampil di daftar Feedback Terbaru di bawah panel ini.</p>"+
     '<div class="feedback-bintang" role="group" aria-label="Penilaian kepuasan 1 sampai 5 bintang"></div>'+
     '<p id="feedback-label-bintang" aria-live="polite">Ketuk bintang untuk menilai.</p>'+
     '<label class="feedback-label" for="feedback-bab">Bab yang dibahas</label>'+
@@ -697,6 +697,96 @@ var HLH_FEEDBACK_TUJUAN={
 
   footer.parentNode.insertBefore(panel,footer);
 
+  /* Daftar feedback terkirim — tampil di perangkat ini (localStorage).
+     Web statis tanpa server: feedback dari perangkat lain tidak bisa tampil
+     untuk semua pengunjung tanpa layanan pihak ketiga. */
+  var daftar=document.createElement("section");
+  daftar.id="daftar-feedback";daftar.className="panel-feedback daftar-feedback";
+  daftar.setAttribute("aria-labelledby","judul-daftar-feedback");
+  footer.parentNode.insertBefore(daftar,footer);
+
+  var kataKasar=["anjing","bangsat","kontol","memek","ngentot","jancok","goblok","tolol","bego","asu","babi","tai","fuck","shit","bitch"];
+  function saringKata(teks){
+    var hasil=String(teks||"");
+    kataKasar.forEach(function(kata){
+      hasil=hasil.replace(new RegExp("\\b"+kata+"\\b","gi"),"***");
+    });
+    return hasil;
+  }
+  function formatWaktu(iso){
+    var d=new Date(iso);
+    if(isNaN(d.getTime()))return "";
+    try{
+      return d.toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+    }catch(e){return d.toLocaleString();}
+  }
+  function renderDaftar(){
+    var semua=hlhAmbil("hlh-feedback",[]);
+    if(!Array.isArray(semua))semua=[];
+    daftar.innerHTML="";
+    var judul=document.createElement("h2");
+    judul.id="judul-daftar-feedback";
+    judul.textContent="🗨️ Feedback Terbaru";
+    daftar.appendChild(judul);
+    var catatan=document.createElement("p");
+    catatan.className="catatan-feedback";
+    catatan.textContent="Feedback yang terkirim dari perangkat ini tampil di sini. Web ini tanpa server, jadi feedback dari perangkat lain belum bisa tampil untuk semua pengunjung.";
+    daftar.appendChild(catatan);
+    if(!semua.length){
+      var kosong=document.createElement("p");
+      kosong.textContent="Belum ada feedback terkirim dari perangkat ini. Jadilah yang pertama memberi penilaian di panel di atas.";
+      daftar.appendChild(kosong);
+      return;
+    }
+    var ul=document.createElement("ul");
+    ul.className="list-feedback";
+    /* Terbaru dulu, tampilkan maksimal 20 */
+    semua.slice(-20).reverse().forEach(function(item){
+      var indeksAsli=semua.indexOf(item);
+      var li=document.createElement("li");
+      li.className="item-feedback";
+      var kepala=document.createElement("div");
+      kepala.className="kepala-feedback";
+      var namaEl=document.createElement("strong");
+      namaEl.textContent=saringKata(String(item.nama||"").slice(0,60))||"Tanpa nama";
+      kepala.appendChild(namaEl);
+      if(item.bintang){
+        var bintangEl=document.createElement("span");
+        bintangEl.className="bintang-feedback";
+        bintangEl.setAttribute("aria-label","Penilaian "+item.bintang+" dari 5 bintang");
+        bintangEl.textContent="★★★★★".slice(0,item.bintang)+"☆☆☆☆☆".slice(0,5-item.bintang);
+        kepala.appendChild(bintangEl);
+      }
+      li.appendChild(kepala);
+      var meta=document.createElement("p");
+      meta.className="meta-feedback";
+      meta.textContent=[item.bab||"Umum",formatWaktu(item.waktu)].filter(Boolean).join(" · ");
+      li.appendChild(meta);
+      if(item.saran){
+        var saranEl=document.createElement("p");
+        saranEl.className="saran-feedback";
+        saranEl.textContent=saringKata(String(item.saran).slice(0,500));
+        li.appendChild(saranEl);
+      }
+      var hapus=document.createElement("button");
+      hapus.type="button";hapus.className="btn btn-hapus-feedback";
+      hapus.textContent="Hapus";
+      hapus.setAttribute("aria-label","Hapus feedback ini dari perangkat");
+      hapus.addEventListener("click",function(){
+        var kini=hlhAmbil("hlh-feedback",[]);
+        if(Array.isArray(kini)&&indeksAsli>=0&&indeksAsli<kini.length){
+          kini.splice(indeksAsli,1);
+          hlhSimpan("hlh-feedback",kini);
+        }
+        renderDaftar();
+      });
+      li.appendChild(hapus);
+      ul.appendChild(li);
+    });
+    daftar.appendChild(ul);
+  }
+  renderDaftar();
+
   var statusEl=panel.querySelector("#feedback-status");
   panel.querySelector("#feedback-kirim").addEventListener("click",function(){
     var bab=panel.querySelector("#feedback-bab").value;
@@ -706,9 +796,13 @@ var HLH_FEEDBACK_TUJUAN={
       statusEl.textContent="Isi dulu bintang penilaian atau kolom saran, ya.";
       return;
     }
+    nama=nama.slice(0,60);saran=saran.slice(0,500);
     var tersimpan=hlhAmbil("hlh-feedback",[]);
+    if(!Array.isArray(tersimpan))tersimpan=[];
     tersimpan.push({waktu:new Date().toISOString(),halaman:berkas,bab:bab,bintang:bintang,nama:nama,saran:saran});
+    if(tersimpan.length>100)tersimpan=tersimpan.slice(-100);
     hlhSimpan("hlh-feedback",tersimpan);
+    renderDaftar();
 
     var pesan="Feedback Media Pembelajaran Sejarah\n"+
       "Bab: "+bab+"\n"+
@@ -724,7 +818,7 @@ var HLH_FEEDBACK_TUJUAN={
 
     panel.innerHTML=
       '<h2 id="judul-feedback">🙏 Terima kasih!</h2>'+
-      "<p>Feedbackmu sudah tercatat"+(tujuan?" dan "+tujuan:" di perangkat ini")+"</p>"+
+      "<p>Feedbackmu sudah tercatat"+(tujuan?" dan "+tujuan:" di perangkat ini")+" dan langsung tampil di daftar <strong>Feedback Terbaru</strong> di bawah panel ini.</p>"+
       "<p>Total feedback tersimpan di perangkat ini: <strong>"+tersimpan.length+"</strong>.</p>"+
       (tujuan?"":"<p>Tujuan pengiriman belum diatur guru, jadi salin pesan di bawah ini dan kirim manual ke gurumu agar sampai.</p>")+
       '<label class="feedback-label" for="feedback-pesan">Pesan feedbackmu</label>'+

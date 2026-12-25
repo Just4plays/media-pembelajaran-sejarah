@@ -134,6 +134,17 @@ button,a,input,select,label{touch-action:manipulation;-webkit-tap-highlight-colo
 .panel-feedback select{min-height:48px}
 .tombol-bintang:focus-visible,.panel-feedback select:focus-visible,.panel-feedback input:focus-visible,.panel-feedback textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 
+/* Daftar feedback terkirim */
+.daftar-feedback{margin-top:0}
+.catatan-feedback{color:var(--muted);font-size:.92rem}
+.list-feedback{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem}
+.item-feedback{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.kepala-feedback{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;justify-content:space-between}
+.bintang-feedback{color:var(--gold);letter-spacing:.1em}
+.meta-feedback{color:var(--muted);font-size:.88rem;margin:.25rem 0}
+.saran-feedback{margin:.4rem 0 .7rem;overflow-wrap:anywhere}
+.btn-hapus-feedback{min-height:44px;padding:.45rem .9rem;font-size:.92rem}
+
 /* Pembelajaran Mendalam */
 .pembelajaran-mendalam{border:2px solid var(--gold2);border-radius:14px;padding:1.1rem 1.2rem;background:linear-gradient(160deg,var(--panel),var(--panel2))}
 .pembelajaran-mendalam h2{border:0;padding:0}
