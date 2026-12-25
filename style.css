@@ -48,3 +48,28 @@ th{background:var(--panel2);color:var(--gold)}
 footer{text-align:center;padding:1.5rem;background:#050914;color:#94a3b8;border-top:1px solid var(--line)}
 @media(max-width:600px){main{padding:1.1rem .9rem 2.5rem}nav{position:static}th,td{padding:.45rem .5rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress>div{transition:none}}
+.hero{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--gold2);margin-bottom:2rem;background:linear-gradient(135deg,#172554,#7c2d12 55%,#713f12);padding:2rem 1.2rem;text-align:center}
+.hero-ikon{font-size:3.2rem;line-height:1}
+.hero-teks{padding:.6rem 0 0}
+.hero-teks h2{border:0;padding:0;margin:.4rem 0;color:#fff}
+.hero-sub{color:#e2e8f0;margin:.2rem 0}
+.card-ikon{font-size:2.4rem;line-height:1.2;background:linear-gradient(135deg,#1e3a5f,#713f12);border:1px solid var(--line);border-radius:10px;text-align:center;padding:1rem;margin-bottom:.8rem}
+.card{overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--gold2)}
+.galeri-teks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.sorotan{margin:0;background:linear-gradient(160deg,var(--panel),#1e293b);border:1px solid var(--line);border-left:4px solid var(--gold2);border-radius:14px;padding:1rem 1.1rem;color:var(--muted)}
+.sorotan strong{color:var(--text)}
+.sorotan-ikon{font-size:1.6rem;margin-bottom:.4rem}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.tujuan{border-left:4px solid var(--gold2);background:#1c1a0d;padding:.9rem 1.1rem;border-radius:0 10px 10px 0}
+.tujuan ul,.ringkasan ul,.latihan ol{margin:.4rem 0;padding-left:1.3rem}
+.peta{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem}
+.peta ol{margin:.4rem 0;padding-left:1.3rem}.peta li{margin:.25rem 0}
+.subbab{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;margin:1rem 0}
+.subbab p,.subbab li{color:var(--muted)}.subbab strong{color:var(--text)}
+.ringkasan{border-left:4px solid var(--ok);background:#12261c;padding:.9rem 1.1rem;border-radius:0 10px 10px 0}
+.latihan{border-left:4px solid var(--focus);background:#0c2233;padding:.9rem 1.1rem;border-radius:0 10px 10px 0}
+.glosarium{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem}
+.glosarium dt{color:var(--gold);font-weight:700;margin-top:.7rem}.glosarium dd{margin:.15rem 0 .4rem;color:var(--muted)}
+.bab-label{color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:.85rem}
+.table-wrap{overflow-x:auto}
