@@ -89,3 +89,40 @@ footer {
         padding: 20px 15px;
     }
 }
+
+
+/* TAMPILAN KUIS */
+
+#quiz,
+#result {
+    background: #172033;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.answer-button,
+#quiz button,
+#result button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    background: #1e3a5f;
+    color: white;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#quiz button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#feedback {
+    color: #facc15;
+    font-weight: bold;
+}
+
