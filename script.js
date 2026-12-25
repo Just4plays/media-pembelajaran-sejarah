@@ -1,144 +1,102 @@
- 
-const questions = [
-    {
-        question: "Kerajaan Hindu tertua di Indonesia adalah?",
-        answers: [
-            "Majapahit",
-            "Kutai",
-            "Sriwijaya",
-            "Mataram Islam"
-        ],
-        correct: 1
-    },
-    {
-        question: "Siapakah pendiri Kerajaan Majapahit?",
-        answers: [
-            "Gajah Mada",
-            "Hayam Wuruk",
-            "Raden Wijaya",
-            "Ken Arok"
-        ],
-        correct: 2
-    },
-    {
-        question: "Kerajaan Sriwijaya dikenal sebagai kerajaan?",
-        answers: [
-            "Maritim",
-            "Agraris",
-            "Industri",
-            "Kolonial"
-        ],
-        correct: 0
-    },
-    {
-        question: "Siapakah mahapatih terkenal dari Majapahit?",
-        answers: [
-            "Mpu Tantular",
-            "Gajah Mada",
-            "Sultan Agung",
-            "Purnawarman"
-        ],
-        correct: 1
-    },
-    {
-        question: "Kitab Sutasoma ditulis oleh?",
-        answers: [
-            "Mpu Prapanca",
-            "Mpu Sedah",
-            "Mpu Tantular",
-            "Empu Kanwa"
-        ],
-        correct: 2
-    }
-];
-
-let currentQuestion = 0;
-let score = 0;
-
-const quiz = document.getElementById("quiz");
-const result = document.getElementById("result");
-
-function showQuestion() {
-    const q = questions[currentQuestion];
-
-    quiz.innerHTML = `
-        <h3>Soal ${currentQuestion + 1} dari ${questions.length}</h3>
-        <h2>${q.question}</h2>
-        <div id="answers"></div>
-        <p id="feedback"></p>
-    `;
-
-    const answerBox = document.getElementById("answers");
-
-    q.answers.forEach((answer, index) => {
-        const button = document.createElement("button");
-
-        button.textContent = answer;
-        button.className = "answer-button";
-
-        button.onclick = () => checkAnswer(index);
-
-        answerBox.appendChild(button);
+"use strict";
+/* Pencarian & filter kartu materi (index) */
+(function(){
+  var input=document.getElementById("cari-materi");
+  var select=document.getElementById("filter-materi");
+  var cards=document.querySelectorAll("[data-materi]");
+  var kosong=document.getElementById("materi-kosong");
+  if(!cards.length)return;
+  function saring(){
+    var q=input?input.value.toLowerCase():"";
+    var f=select?select.value:"semua";
+    var tampil=0;
+    cards.forEach(function(c){
+      var cocokTeks=c.textContent.toLowerCase().indexOf(q)>-1;
+      var cocokFilter=f==="semua"||c.getAttribute("data-materi")===f;
+      var show=cocokTeks&&cocokFilter;
+      c.style.display=show?"":"none";
+      if(show)tampil++;
     });
-}
+    if(kosong)kosong.style.display=tampil?"none":"";
+  }
+  if(input)input.addEventListener("input",saring);
+  if(select)select.addEventListener("change",saring);
+})();
 
-function checkAnswer(selected) {
-    const correct = questions[currentQuestion].correct;
-    const buttons = document.querySelectorAll(".answer-button");
-    const feedback = document.getElementById("feedback");
+/* Filter garis waktu */
+(function(){
+  var select=document.getElementById("filter-zaman");
+  var items=document.querySelectorAll("[data-zaman]");
+  if(!select||!items.length)return;
+  select.addEventListener("change",function(){
+    items.forEach(function(li){
+      li.style.display=(select.value==="semua"||li.getAttribute("data-zaman")===select.value)?"":"none";
+    });
+  });
+})();
 
-    buttons.forEach(button => button.disabled = true);
-
-    if (selected === correct) {
-        score++;
-        feedback.textContent = "Benar! Jawaban kamu tepat.";
-    } else {
-        feedback.textContent =
-            "Belum tepat. Jawaban benar: " +
-            questions[currentQuestion].answers[correct];
-    }
-
-    const nextButton = document.createElement("button");
-    nextButton.textContent =
-        currentQuestion === questions.length - 1
-        ? "Lihat Hasil"
-        : "Soal Berikutnya";
-
-    nextButton.onclick = nextQuestion;
-
-    quiz.appendChild(nextButton);
-}
-
-function nextQuestion() {
-    currentQuestion++;
-
-    if (currentQuestion < questions.length) {
-        showQuestion();
-    } else {
-        showResult();
-    }
-}
-
-function showResult() {
-    quiz.innerHTML = "";
-
-    const finalScore = Math.round(
-        (score / questions.length) * 100
-    );
-
-    result.innerHTML = `
-        <h2>Kuis Selesai!</h2>
-        <h1>${finalScore}/100</h1>
-        <p>Jawaban benar: ${score} dari ${questions.length}</p>
-        <button onclick="restartQuiz()">Ulangi Kuis</button>
-    `;
-}
-
-function restartQuiz() {
-    currentQuestion = 0;
-    score = 0;
-    result.innerHTML = "";
-    showQuestion();
-}
-
-showQuestion();
+/* Kuis */
+var questions=[
+ {q:"Kerajaan bercorak Hindu tertua yang dikenal di Nusantara adalah?",a:["Majapahit","Kutai","Sriwijaya","Mataram Islam"],c:1,e:"Kutai dikenal melalui prasasti Yupa di Kalimantan Timur; raja terkenalnya Mulawarman."},
+ {q:"Siapakah pendiri Kerajaan Majapahit?",a:["Gajah Mada","Hayam Wuruk","Raden Wijaya","Ken Arok"],c:2,e:"Raden Wijaya mendirikan Majapahit pada akhir abad ke-13."},
+ {q:"Kerajaan Sriwijaya dikenal sebagai kerajaan?",a:["Maritim","Agraris pedalaman","Industri","Kolonial"],c:0,e:"Sriwijaya menguasai jalur perdagangan laut di sekitar Selat Malaka."},
+ {q:"Siapakah mahapatih terkenal dari Majapahit?",a:["Mpu Tantular","Gajah Mada","Sultan Agung","Purnawarman"],c:1,e:"Gajah Mada mahapatih pada masa Hayam Wuruk."},
+ {q:"Kitab Sutasoma ditulis oleh?",a:["Mpu Prapanca","Mpu Sedah","Mpu Tantular","Empu Kanwa"],c:2,e:"Sutasoma karya Mpu Tantular memuat ungkapan Bhinneka Tunggal Ika."},
+ {q:"Prasasti Ciaruteun berkaitan dengan raja?",a:["Mulawarman","Purnawarman","Balaputradewa","Airlangga"],c:1,e:"Prasasti Ciaruteun di Jawa Barat memuat jejak kaki Raja Purnawarman dari Tarumanegara."},
+ {q:"Masa praaksara berakhir ketika manusia mulai?",a:["Bertani","Mengenal tulisan","Membuat alat batu","Tinggal di gua"],c:1,e:"Praaksara berarti sebelum mengenal tulisan; sesudahnya disebut masa aksara/sejarah."},
+ {q:"Kebudayaan megalitik ditandai oleh?",a:["Bangunan batu besar","Kapal layar","Uang logam","Tulisan paku"],c:0,e:"Contohnya menhir, dolmen, dan sarkofagus."},
+ {q:"Kerajaan Islam pertama yang dikenal di Nusantara adalah?",a:["Demak","Samudera Pasai","Mataram Islam","Banten"],c:1,e:"Samudera Pasai di pesisir utara Sumatra berkembang sejak akhir abad ke-13."},
+ {q:"Wali Songo berperan besar dalam?",a:["Perdagangan rempah","Penyebaran Islam di Jawa","Pembangunan candi","Perlawanan terhadap VOC"],c:1,e:"Wali Songo menyebarkan Islam di Jawa dengan pendekatan budaya setempat."},
+ {q:"Sultan Agung adalah raja dari kerajaan?",a:["Demak","Banten","Mataram Islam","Aceh"],c:2,e:"Sultan Agung memerintah Mataram Islam dan pernah menyerang Batavia."},
+ {q:"VOC dibubarkan pada akhir abad ke-18 terutama karena?",a:["Kalah perang","Korupsi dan utang besar","Kehabisan rempah","Dilarang raja Jawa"],c:1,e:"VOC bangkrut akibat korupsi, biaya perang, dan utang yang menumpuk."},
+ {q:"Sistem Tanam Paksa (Cultuurstelsel) diterapkan pada masa?",a:["Daendels","Raffles","Van den Bosch","J.P. Coen"],c:2,e:"Van den Bosch menerapkan Tanam Paksa mulai 1830."},
+ {q:"Politik Etis pada awal abad ke-20 meliputi bidang?",a:["Irigasi, emigrasi, edukasi","Perdagangan, militer, pajak","Industri, tambang, pelayaran","Agama, adat, bahasa"],c:0,e:"Tiga bidang Politik Etis: irigasi, emigrasi (transmigrasi), dan edukasi."},
+ {q:"Pernyataan yang benar tentang Sumpah Palapa adalah?",a:["Tertulis lengkap di prasasti sezaman","Dikenal dari kitab Pararaton yang ditulis kemudian","Diumumkan Hayam Wuruk","Isinya janji membangun Borobudur"],c:1,e:"Sumpah Palapa dikenal dari Pararaton, sumber yang ditulis sesudah masa Gajah Mada, jadi perlu dibaca kritis."}
+];
+(function(){
+  var quiz=document.getElementById("quiz");
+  var result=document.getElementById("result");
+  if(!quiz)return;
+  var cur=0,score=0;
+  function show(){
+    var q=questions[cur];
+    quiz.innerHTML='<p>Soal '+(cur+1)+' dari '+questions.length+'</p>'+
+      '<div class="progress" aria-hidden="true"><div style="width:'+(cur/questions.length*100)+'%"></div></div>'+
+      '<h3>'+q.q+'</h3><div id="answers"></div><p id="feedback" aria-live="polite"></p>';
+    var box=document.getElementById("answers");
+    q.a.forEach(function(ans,i){
+      var b=document.createElement("button");
+      b.type="button";b.className="answer-button";b.textContent=ans;
+      b.addEventListener("click",function(){check(i);});
+      box.appendChild(b);
+    });
+  }
+  function check(sel){
+    var q=questions[cur];
+    var buttons=quiz.querySelectorAll(".answer-button");
+    buttons.forEach(function(b,i){
+      b.disabled=true;
+      if(i===q.c)b.classList.add("benar");
+      if(i===sel&&sel!==q.c)b.classList.add("salah");
+    });
+    var fb=document.getElementById("feedback");
+    if(sel===q.c){score++;fb.innerHTML="Benar! <span class='penjelasan'>"+q.e+"</span>";}
+    else{fb.innerHTML="Belum tepat. Jawaban benar: "+q.a[q.c]+". <span class='penjelasan'>"+q.e+"</span>";}
+    var next=document.createElement("button");
+    next.type="button";next.className="btn";
+    next.textContent=cur===questions.length-1?"Lihat Hasil":"Soal Berikutnya";
+    next.addEventListener("click",function(){cur++;if(cur<questions.length)show();else done();});
+    quiz.appendChild(next);next.focus();
+  }
+  function done(){
+    var final=Math.round(score/questions.length*100);
+    quiz.innerHTML="";
+    result.innerHTML="<h3>Kuis Selesai!</h3><p style='font-size:2rem;color:var(--gold);margin:.3rem 0'>"+final+"/100</p>"+
+      "<p>Jawaban benar: "+score+" dari "+questions.length+".</p>"+
+      "<button type='button' class='btn' id='ulang'>Ulangi Kuis</button>";
+    document.getElementById("ulang").addEventListener("click",function(){
+      cur=0;score=0;result.innerHTML="";show();
+    });
+  }
+  show();
+})();

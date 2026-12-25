@@ -1,78 +1,43 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>History Learning Hub</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Media pembelajaran interaktif Sejarah Indonesia untuk siswa SMA: praaksara, Hindu-Buddha, Islam, kolonialisme, garis waktu, dan kuis.">
+<title>Beranda | History Learning Hub</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+<a class="skip" href="#isi">Lewati ke isi</a>
+<header><h1>HISTORY LEARNING HUB</h1><p>Belajar Sejarah, Memahami Masa Depan.</p></header>
+<nav aria-label="Navigasi utama"><a href="index.html" aria-current="page">Beranda</a><a href="materi-praaksara.html">Praaksara</a><a href="materi-hindu-buddha.html">Hindu-Buddha</a><a href="materi-islam.html">Islam</a><a href="materi-kolonialisme.html">Kolonialisme</a><a href="garis-waktu.html">Garis Waktu</a><a href="kuis.html">Kuis</a></nav>
+<main id="isi">
 
-    <header>
-        <h1>HISTORY LEARNING HUB</h1>
-        <p>Belajar Sejarah, Memahami Masa Depan.</p>
-    </header>
+<section><h2>Selamat Datang di Dunia Sejarah!</h2>
+<p>Website ini merupakan media pembelajaran interaktif Sejarah Indonesia untuk siswa SMA. Sejarah bukan sekadar menghafal tanggal dan nama tokoh, tetapi memahami sebab, akibat, dan makna sebuah peristiwa.</p>
+<p class="fakta"><strong>Cara membaca situs ini:</strong> kotak hijau berisi fakta yang didukung sumber; kotak ungu berisi legenda atau cerita yang belum terbukti — keduanya penting, tapi jangan dicampur.</p></section>
+<section><h2>Materi Pembelajaran</h2>
+<div class="search">
+<label class="skip" for="cari-materi">Cari materi</label>
+<input id="cari-materi" type="search" placeholder="Cari materi, misalnya Majapahit…" autocomplete="off">
+<label class="skip" for="filter-materi">Saring materi</label>
+<select id="filter-materi"><option value="semua">Semua zaman</option><option value="praaksara">Praaksara</option><option value="hindu-buddha">Hindu-Buddha</option><option value="islam">Islam</option><option value="kolonialisme">Kolonialisme</option></select>
+</div>
+<div class="grid">
+<div class="card" data-materi="praaksara"><span class="tag">Kelas X</span><h3>1. Masa Praaksara</h3><p>Kehidupan manusia sebelum mengenal tulisan: berburu, bertani, sampai bangunan batu besar.</p><a class="btn" href="materi-praaksara.html">Pelajari Materi</a></div>
+<div class="card" data-materi="hindu-buddha"><span class="tag">Kelas X</span><h3>2. Kerajaan Hindu-Buddha</h3><p>Kutai, Tarumanegara, Sriwijaya, Mataram Kuno, dan Majapahit.</p><a class="btn" href="materi-hindu-buddha.html">Pelajari Materi</a></div>
+<div class="card" data-materi="islam"><span class="tag">Kelas X</span><h3>3. Islam di Nusantara</h3><p>Samudera Pasai, Wali Songo, Demak, Mataram Islam, dan kerajaan Islam lainnya.</p><a class="btn" href="materi-islam.html">Pelajari Materi</a></div>
+<div class="card" data-materi="kolonialisme"><span class="tag">Kelas XI</span><h3>4. Kolonialisme</h3><p>Kedatangan bangsa Eropa, VOC, Tanam Paksa, sampai Politik Etis.</p><a class="btn" href="materi-kolonialisme.html">Pelajari Materi</a></div>
+</div>
+<p id="materi-kosong" style="display:none">Materi tidak ditemukan. Coba kata kunci lain.</p></section>
+<section><h2>Garis Waktu &amp; Kuis</h2>
+<div class="grid">
+<div class="card"><h3>Garis Waktu Interaktif</h3><p>Peristiwa penting dari masa praaksara sampai awal abad ke-20, bisa disaring per zaman.</p><a class="btn" href="garis-waktu.html">Buka Garis Waktu</a></div>
+<div class="card"><h3>Uji Pemahaman</h3><p>Kuis 15 soal dengan umpan balik dan penjelasan langsung, plus skor akhir.</p><a class="btn" href="kuis.html">Mulai Kuis</a></div>
+</div></section>
 
-    <main>
-        <section>
-            <h2>Selamat Datang di Dunia Sejarah!</h2>
-            <p>
-                Website ini merupakan media pembelajaran
-                interaktif Sejarah Indonesia untuk siswa SMA.
-            </p>
-        </section>
-
-        <section>
-            <h2>Materi Pembelajaran</h2>
-
-            <article>
-                <h3>1. Kerajaan Hindu-Buddha</h3>
-                <p>Mengenal perkembangan kerajaan Hindu-Buddha
-                di Nusantara.</p><article>
-
-                <a href="materi-hindu-buddha.html">
-                 Pelajari Materi
-                </a>
-                </article>
-            </article>
-
-            <article>
-                <h3>2. Kerajaan Islam</h3>
-                <p>Memahami perkembangan Islam dan kerajaan
-                Islam di Indonesia.</p>
-            </article>
-
-            <article>
-                <h3>3. Kolonialisme</h3>
-                <p>Mempelajari kedatangan bangsa Eropa
-                dan kolonialisme di Indonesia.</p>
-            </article>
-        </section>
-
-        <section>
-            <h2>Belajar dan Berpikir Kritis</h2>
-            <section id="kuis">
-               <h2>Uji Pemahaman Sejarah</h2>
-
-               <div id="quiz"></div>
-
-               <div id="result"></div>
-            </section>
-            <p>
-                Sejarah bukan sekadar menghafal tanggal
-                dan nama tokoh, tetapi memahami sebab,
-                akibat, dan makna sebuah peristiwa.
-            </p>
-        </section>
-    </main>
-
-    <footer>
-        <p>History Learning Hub © 2026</p>
-    </footer>
+</main>
+<footer><p>History Learning Hub © 2026 — Media pembelajaran interaktif Sejarah Indonesia untuk siswa SMA.</p></footer>
 <script src="script.js"></script>
-
-
 </body>
 </html>
