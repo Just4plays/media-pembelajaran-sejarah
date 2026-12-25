@@ -110,3 +110,447 @@ var questions=[
   }
   show();
 })();
+
+/* Util bersama */
+function hlhSimpan(kunci,nilai){try{localStorage.setItem(kunci,JSON.stringify(nilai));}catch(e){}}
+function hlhAmbil(kunci,bawaan){try{var v=localStorage.getItem(kunci);return v===null?bawaan:JSON.parse(v);}catch(e){return bawaan;}}
+function hlhAcak(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+/* Tema terang/gelap + ukuran huruf (tersimpan di perangkat) */
+(function(){
+  var tema=hlhAmbil("hlh-tema","gelap");
+  var font=hlhAmbil("hlh-font",100);
+  function terapkan(){
+    document.documentElement.setAttribute("data-tema",tema);
+    document.documentElement.style.fontSize=font+"%";
+  }
+  terapkan();
+  var nav=document.querySelector("nav");
+  if(!nav)return;
+  var bar=document.createElement("span");bar.className="toolbar";
+  bar.setAttribute("role","group");bar.setAttribute("aria-label","Pengaturan tampilan");
+  var bTema=document.createElement("button");bTema.type="button";
+  function labelTema(){bTema.textContent=tema==="gelap"?"☀️ Terang":"🌙 Gelap";bTema.setAttribute("aria-label","Ganti mode tampilan");}
+  labelTema();
+  bTema.addEventListener("click",function(){tema=tema==="gelap"?"terang":"gelap";hlhSimpan("hlh-tema",tema);terapkan();labelTema();});
+  var bKecil=document.createElement("button");bKecil.type="button";bKecil.textContent="A−";bKecil.setAttribute("aria-label","Perkecil huruf");
+  var bBesar=document.createElement("button");bBesar.type="button";bBesar.textContent="A+";bBesar.setAttribute("aria-label","Perbesar huruf");
+  bKecil.addEventListener("click",function(){font=Math.max(85,font-10);hlhSimpan("hlh-font",font);terapkan();});
+  bBesar.addEventListener("click",function(){font=Math.min(130,font+10);hlhSimpan("hlh-font",font);terapkan();});
+  bar.appendChild(bTema);bar.appendChild(bKecil);bar.appendChild(bBesar);
+  nav.appendChild(bar);
+})();
+
+/* Bilah progres membaca */
+(function(){
+  var bilah=document.createElement("div");bilah.id="bilah-baca";bilah.setAttribute("aria-hidden","true");
+  document.body.appendChild(bilah);
+  function perbarui(){
+    var maks=document.documentElement.scrollHeight-window.innerHeight;
+    bilah.style.width=(maks>0?Math.min(100,window.scrollY/maks*100):0)+"%";
+  }
+  window.addEventListener("scroll",perbarui,{passive:true});perbarui();
+})();
+
+/* Progres belajar per bab (localStorage) */
+var HLH_BAB={
+ "materi-praaksara.html":{id:"praaksara",nama:"Bab 1 Praaksara"},
+ "materi-hindu-buddha.html":{id:"hindu-buddha",nama:"Bab 2 Hindu-Buddha"},
+ "materi-islam.html":{id:"islam",nama:"Bab 3 Islam"},
+ "materi-kolonialisme.html":{id:"kolonialisme",nama:"Bab 4 Kolonialisme"},
+ "materi-pergerakan-nasional.html":{id:"pergerakan",nama:"Bab 5 Pergerakan Nasional"},
+ "materi-pendudukan-jepang-proklamasi.html":{id:"proklamasi",nama:"Bab 6 Jepang & Proklamasi"}
+};
+(function(){
+  var progres=hlhAmbil("hlh-progres",{});
+  var berkas=location.pathname.split("/").pop();
+  var bab=HLH_BAB[berkas];
+  if(bab){
+    var main=document.getElementById("isi");
+    var pager=main?main.querySelector(".pager"):null;
+    var panel=document.createElement("div");panel.className="panel-progres";
+    var label=document.createElement("label");
+    var kotak=document.createElement("input");kotak.type="checkbox";kotak.checked=!!progres[bab.id];
+    var teks=document.createElement("span");
+    function labelTeks(){teks.textContent=kotak.checked?"✓ "+bab.nama+" sudah selesai dipelajari":"Tandai "+bab.nama+" selesai dipelajari";}
+    labelTeks();
+    kotak.addEventListener("change",function(){
+      progres[bab.id]=kotak.checked;hlhSimpan("hlh-progres",progres);labelTeks();
+    });
+    label.appendChild(kotak);label.appendChild(teks);panel.appendChild(label);
+    var catat=document.createElement("p");
+    catat.textContent="Tanda ini tersimpan di perangkatmu saja, tidak dikirim ke mana pun.";
+    panel.appendChild(catat);
+    if(pager)main.insertBefore(panel,pager);else if(main)main.appendChild(panel);
+  }
+  /* Lencana di kartu beranda + ringkasan */
+  var kartu=document.querySelectorAll("[data-materi]");
+  if(kartu.length){
+    var selesai=0;
+    kartu.forEach(function(c){
+      var id=c.getAttribute("data-materi");
+      var lencana=document.createElement("span");
+      lencana.className="badge-progres"+(progres[id]?" selesai":"");
+      lencana.textContent=progres[id]?"✓ Selesai":"Belum selesai";
+      if(progres[id])selesai++;
+      var judul=c.querySelector("h3");
+      if(judul)judul.parentNode.insertBefore(lencana,judul);
+    });
+    var ringkas=document.getElementById("ringkasan-progres");
+    if(ringkas){
+      ringkas.innerHTML="<p><strong>Progres belajarmu:</strong> "+selesai+" dari "+kartu.length+" bab selesai ("+Math.round(selesai/kartu.length*100)+"%).</p>"+
+        '<div class="progress" aria-hidden="true"><div style="width:'+(selesai/kartu.length*100)+'%"></div></div>';
+      if(selesai>0){
+        var reset=document.createElement("button");
+        reset.type="button";reset.className="btn";reset.textContent="Atur Ulang Progres";
+        reset.style.marginTop=".8rem";
+        reset.addEventListener("click",function(){hlhSimpan("hlh-progres",{});location.reload();});
+        ringkas.appendChild(reset);
+      }
+    }
+  }
+})();
+
+/* Pencarian global isi materi (subbab) */
+(function(){
+  var input=document.getElementById("cari-materi");
+  var wadah=document.getElementById("hasil-cari-global");
+  if(!input||!wadah)return;
+  var indeks=[
+   ["Bab 1 Praaksara","1.1 Pengertian dan Sumber Sejarah Praaksara","materi-praaksara.html#pra-1","fosil artefak sumber"],
+   ["Bab 1 Praaksara","1.2 Manusia Purba di Nusantara","materi-praaksara.html#pra-2","homo erectus sangiran trinil wajak"],
+   ["Bab 1 Praaksara","1.3 Paleolitikum: Berburu dan Meramu","materi-praaksara.html#pra-3","batu tua pacitan ngandong"],
+   ["Bab 1 Praaksara","1.4 Mesolitikum: Masa Peralihan","materi-praaksara.html#pra-4","kjokkenmoddinger abriss sous roche"],
+   ["Bab 1 Praaksara","1.5 Neolitikum: Revolusi Pertanian","materi-praaksara.html#pra-5","bertani menetap kapak persegi"],
+   ["Bab 1 Praaksara","1.6 Megalitik: Bangunan Batu Besar","materi-praaksara.html#pra-6","menhir dolmen sarkofagus gunung padang"],
+   ["Bab 1 Praaksara","1.7 Perundagian: Zaman Logam","materi-praaksara.html#pra-7","nekara perunggu besi"],
+   ["Bab 1 Praaksara","1.8 Warisan dan Peralihan ke Masa Aksara","materi-praaksara.html#pra-8","tulisan prasasti"],
+   ["Bab 2 Hindu-Buddha","2.1 Masuknya Pengaruh Hindu-Buddha","materi-hindu-buddha.html#hb-1","teori brahmana ksatria waisya sudra arus balik"],
+   ["Bab 2 Hindu-Buddha","2.2 Kutai: Kerajaan Hindu Tertua yang Dikenal","materi-hindu-buddha.html#hb-2","yupa mulawarman kalimantan"],
+   ["Bab 2 Hindu-Buddha","2.3 Tarumanegara di Jawa Barat","materi-hindu-buddha.html#hb-3","purnawarman ciaruteun"],
+   ["Bab 2 Hindu-Buddha","2.4 Sriwijaya: Kerajaan Maritim Buddha","materi-hindu-buddha.html#hb-4","kedukan bukit balaputradewa selat malaka"],
+   ["Bab 2 Hindu-Buddha","2.5 Mataram Kuno: Borobudur dan Prambanan","materi-hindu-buddha.html#hb-5","syailendra sanjaya candi"],
+   ["Bab 2 Hindu-Buddha","2.6 Kediri dan Singhasari","materi-hindu-buddha.html#hb-6","ken arok kertanegara"],
+   ["Bab 2 Hindu-Buddha","2.7 Majapahit: Kerajaan Besar Jawa Timur","materi-hindu-buddha.html#hb-7","raden wijaya gajah mada hayam wuruk sumpah palapa"],
+   ["Bab 2 Hindu-Buddha","2.8 Peninggalan dan Akulturasi","materi-hindu-buddha.html#hb-8","wayang bhinneka tunggal ika sutasoma"],
+   ["Bab 3 Islam","3.1 Jalur Masuk dan Teori Asal Islam","materi-islam.html#is-1","gujarat persia arab perdagangan"],
+   ["Bab 3 Islam","3.2 Samudera Pasai: Kerajaan Islam Pertama","materi-islam.html#is-2","malikussaleh ibn battuta"],
+   ["Bab 3 Islam","3.3 Islam di Pesisir Jawa dan Wali Songo","materi-islam.html#is-3","sunan kalijaga dakwah budaya"],
+   ["Bab 3 Islam","3.4 Demak, Pajang, dan Mataram Islam","materi-islam.html#is-4","raden patah sultan agung"],
+   ["Bab 3 Islam","3.5 Aceh, Banten, Makassar, Ternate-Tidore","materi-islam.html#is-5","iskandar muda hasanuddin rempah"],
+   ["Bab 3 Islam","3.6 Akulturasi dan Peninggalan","materi-islam.html#is-6","masjid demak sekaten garebeg"],
+   ["Bab 3 Islam","3.7 Kerajaan Islam Menghadapi Bangsa Eropa","materi-islam.html#is-7","portugis voc malaka"],
+   ["Bab 4 Kolonialisme","4.1 Rempah dan Kedatangan Bangsa Eropa","materi-kolonialisme.html#ko-1","portugis malaka 1511 banda pala"],
+   ["Bab 4 Kolonialisme","4.2 VOC: Kongsi Dagang Berkuasa Negara","materi-kolonialisme.html#ko-2","jan pieterszoon coen batavia monopoli bangkrut"],
+   ["Bab 4 Kolonialisme","4.3 Pemerintahan Hindia Belanda","materi-kolonialisme.html#ko-3","daendels raffles jalan raya pos"],
+   ["Bab 4 Kolonialisme","4.4 Perlawanan Rakyat","materi-kolonialisme.html#ko-4","diponegoro pattimura imam bonjol sisingamangaraja"],
+   ["Bab 4 Kolonialisme","4.5 Tanam Paksa (Cultuurstelsel)","materi-kolonialisme.html#ko-5","van den bosch 1830 kopi tebu kelaparan"],
+   ["Bab 4 Kolonialisme","4.6 Politik Etis","materi-kolonialisme.html#ko-6","van deventer irigasi emigrasi edukasi"],
+   ["Bab 4 Kolonialisme","4.7 Dampak Kolonialisme dan Pergerakan Nasional","materi-kolonialisme.html#ko-7","dijajah 350 tahun"],
+   ["Bab 5 Pergerakan Nasional","5.1 Latar Belakang: Pendidikan dan Kesadaran Baru","materi-pergerakan-nasional.html#pn-1","politik etis sekolah"],
+   ["Bab 5 Pergerakan Nasional","5.2 Budi Utomo 1908","materi-pergerakan-nasional.html#pn-2","wahidin sudirohusodo sutomo kebangkitan nasional"],
+   ["Bab 5 Pergerakan Nasional","5.3 Sarekat Islam: Gerakan Massa","materi-pergerakan-nasional.html#pn-3","tjokroaminoto samanhudi"],
+   ["Bab 5 Pergerakan Nasional","5.4 Indische Partij dan Gagasan Merdeka","materi-pergerakan-nasional.html#pn-4","tiga serangkai douwes dekker suwardi tjipto"],
+   ["Bab 5 Pergerakan Nasional","5.5 Organisasi Pemuda dan Sumpah Pemuda","materi-pergerakan-nasional.html#pn-5","kongres pemuda 1928 soegondo"],
+   ["Bab 5 Pergerakan Nasional","5.6 Partai Politik dan Tekanan Kolonial","materi-pergerakan-nasional.html#pn-6","pni soekarno hatta pembuangan"],
+   ["Bab 5 Pergerakan Nasional","5.7 Makna Pergerakan Nasional","materi-pergerakan-nasional.html#pn-7","kesadaran berbangsa"],
+   ["Bab 6 Jepang & Proklamasi","6.1 Jepang Masuk dan Belanda Menyerah","materi-pendudukan-jepang-proklamasi.html#jp-1","kalijati 1942"],
+   ["Bab 6 Jepang & Proklamasi","6.2 Kehidupan Rakyat: Romusha dan Kelaparan","materi-pendudukan-jepang-proklamasi.html#jp-2","kerja paksa"],
+   ["Bab 6 Jepang & Proklamasi","6.3 Organisasi Bentukan Jepang","materi-pendudukan-jepang-proklamasi.html#jp-3","peta putera heiho"],
+   ["Bab 6 Jepang & Proklamasi","6.4 Perlawanan terhadap Jepang","materi-pendudukan-jepang-proklamasi.html#jp-4","supriyadi blitar aceh"],
+   ["Bab 6 Jepang & Proklamasi","6.5 Janji Kemerdekaan, BPUPKI, dan PPKI","materi-pendudukan-jepang-proklamasi.html#jp-5","pancasila 1 juni piagam jakarta"],
+   ["Bab 6 Jepang & Proklamasi","6.6 Kekalahan Jepang dan Rengasdengklok","materi-pendudukan-jepang-proklamasi.html#jp-6","pemuda soekarno hatta"],
+   ["Bab 6 Jepang & Proklamasi","6.7 Proklamasi 17 Agustus 1945","materi-pendudukan-jepang-proklamasi.html#jp-7","teks proklamasi pegangsaan"]
+  ];
+  input.addEventListener("input",function(){
+    var q=input.value.trim().toLowerCase();
+    wadah.innerHTML="";
+    if(q.length<2)return;
+    var hasil=indeks.filter(function(it){
+      return (it[0]+" "+it[1]+" "+it[3]).toLowerCase().indexOf(q)>-1;
+    }).slice(0,8);
+    if(!hasil.length){
+      wadah.innerHTML="<p>Tidak ada subbab yang cocok dengan kata kunci itu.</p>";
+      return;
+    }
+    var ul=document.createElement("ul");ul.className="hasil-cari";
+    hasil.forEach(function(it){
+      var li=document.createElement("li");
+      var a=document.createElement("a");a.href=it[2];
+      var kecil=document.createElement("span");kecil.className="bab-kecil";kecil.textContent=it[0];
+      a.appendChild(kecil);a.appendChild(document.createElement("br"));
+      a.appendChild(document.createTextNode(it[1]));
+      li.appendChild(a);ul.appendChild(li);
+    });
+    var judul=document.createElement("p");
+    judul.innerHTML="<strong>Hasil pencarian isi materi:</strong>";
+    wadah.appendChild(judul);wadah.appendChild(ul);
+  });
+})();
+
+/* Kartu kilat */
+var HLH_KARTU=[
+ ["praaksara","Praaksara","Masa sebelum manusia mengenal tulisan; sumbernya fosil dan artefak."],
+ ["praaksara","Homo erectus","Manusia purba yang fosilnya banyak ditemukan di Sangiran dan Trinil, Jawa."],
+ ["praaksara","Neolitikum","Zaman batu baru: manusia mulai bertani, beternak, dan tinggal menetap."],
+ ["praaksara","Megalitik","Kebudayaan bangunan batu besar, misalnya menhir, dolmen, dan sarkofagus."],
+ ["praaksara","Nekara","Genderang perunggu besar peninggalan zaman logam, ditemukan antara lain di Bali dan Selayar."],
+ ["hindu-buddha","Prasasti Yupa","Prasasti Kutai di Kalimantan Timur, bukti awal kerajaan Hindu di Nusantara; raja terkenalnya Mulawarman."],
+ ["hindu-buddha","Purnawarman","Raja Tarumanegara di Jawa Barat, dikenal dari prasasti Ciaruteun."],
+ ["hindu-buddha","Sriwijaya","Kerajaan maritim Buddha yang menguasai jalur perdagangan Selat Malaka."],
+ ["hindu-buddha","Gajah Mada","Mahapatih Majapahit pada masa Hayam Wuruk; Sumpah Palapa dikenal dari kitab Pararaton yang ditulis kemudian."],
+ ["hindu-buddha","Bhinneka Tunggal Ika","Ungkapan dari kitab Sutasoma karya Mpu Tantular: berbeda-beda tetapi tetap satu."],
+ ["islam","Samudera Pasai","Kerajaan Islam pertama yang dikenal di Nusantara, di pesisir utara Sumatra, berkembang akhir abad ke-13."],
+ ["islam","Wali Songo","Sembilan wali penyebar Islam di Jawa dengan pendekatan budaya setempat; kisah karamahnya adalah cerita turun-temurun."],
+ ["islam","Raden Patah","Pendiri Kesultanan Demak, kerajaan Islam pertama di Jawa."],
+ ["islam","Sultan Agung","Raja Mataram Islam yang pernah menyerang Batavia pada 1628–1629."],
+ ["islam","Akulturasi","Percampuran dua kebudayaan tanpa menghilangkan ciri aslinya, misalnya atap tumpang Masjid Agung Demak."],
+ ["kolonialisme","VOC","Kongsi dagang Belanda berdiri 1602, berkuasa seperti negara, bangkrut akhir abad ke-18 karena korupsi dan utang."],
+ ["kolonialisme","Tanam Paksa","Cultuurstelsel mulai 1830 masa Van den Bosch: petani wajib menanam tanaman ekspor untuk pemerintah kolonial."],
+ ["kolonialisme","Politik Etis","Kebijakan awal abad ke-20: irigasi, emigrasi, dan edukasi."],
+ ["kolonialisme","Pangeran Diponegoro","Pemimpin Perang Jawa 1825–1830 melawan Belanda."],
+ ["kolonialisme","Monopoli","Penguasaan perdagangan oleh satu pihak, misalnya monopoli rempah VOC di Maluku."],
+ ["pergerakan","Budi Utomo","Organisasi modern pertama bangsa Indonesia, berdiri 20 Mei 1908."],
+ ["pergerakan","Sarekat Islam","Organisasi massa besar dipimpin H.O.S. Tjokroaminoto."],
+ ["pergerakan","Indische Partij","Partai pertama yang terang-terangan bertujuan kemerdekaan, didirikan 1912 oleh tiga serangkai."],
+ ["pergerakan","Sumpah Pemuda","Ikrar 28 Oktober 1928: satu tanah air, satu bangsa, satu bahasa Indonesia."],
+ ["pergerakan","Kebangkitan Nasional","Tumbuhnya kesadaran berbangsa, ditandai berdirinya Budi Utomo 20 Mei 1908."],
+ ["proklamasi","Romusha","Pekerja paksa yang dimobilisasi Jepang untuk kepentingan perang; jumlah korbannya diperdebatkan para ahli."],
+ ["proklamasi","PETA","Pembela Tanah Air, tentara sukarela bentukan Jepang; anggotanya kelak banyak jadi cikal bakal TNI."],
+ ["proklamasi","BPUPKI","Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia, merumuskan dasar negara dan UUD."],
+ ["proklamasi","Rengasdengklok","Peristiwa 16 Agustus 1945: pemuda membawa Soekarno-Hatta agar segera memproklamasikan kemerdekaan."],
+ ["proklamasi","Proklamasi","Pernyataan kemerdekaan Indonesia dibacakan Soekarno pada 17 Agustus 1945 di Jakarta."]
+];
+(function(){
+  var kartu=document.getElementById("kartu");
+  if(!kartu)return;
+  var depan=document.getElementById("kartu-depan");
+  var belakang=document.getElementById("kartu-belakang");
+  var petunjuk=document.getElementById("kartu-petunjuk");
+  var status=document.getElementById("kartu-status");
+  var skorEl=document.getElementById("kartu-skor");
+  var filter=document.getElementById("filter-kartu");
+  var daftar=HLH_KARTU.slice(),pos=0,tahu=0,belum=0,terbalik=false;
+  function tampil(){
+    var k=daftar[pos];
+    depan.textContent=k[1];belakang.textContent=k[2];
+    belakang.hidden=!terbalik;depan.hidden=terbalik;
+    petunjuk.textContent=terbalik?"Ketuk kartu untuk kembali ke istilah":"Ketuk kartu untuk melihat jawaban";
+    kartu.classList.toggle("terbalik",terbalik);
+    status.textContent="Kartu "+(pos+1)+" dari "+daftar.length;
+    skorEl.textContent="Sudah tahu: "+tahu+" · Belum tahu: "+belum;
+  }
+  function saring(){
+    var f=filter.value;
+    daftar=f==="semua"?HLH_KARTU.slice():HLH_KARTU.filter(function(k){return k[0]===f;});
+    pos=0;terbalik=false;tampil();
+  }
+  kartu.addEventListener("click",function(){terbalik=!terbalik;tampil();});
+  filter.addEventListener("change",saring);
+  document.getElementById("kartu-acak").addEventListener("click",function(){daftar=hlhAcak(daftar);pos=0;terbalik=false;tampil();});
+  document.getElementById("kartu-berikutnya").addEventListener("click",function(){pos=(pos+1)%daftar.length;terbalik=false;tampil();});
+  document.getElementById("kartu-sebelumnya").addEventListener("click",function(){pos=(pos-1+daftar.length)%daftar.length;terbalik=false;tampil();});
+  document.getElementById("kartu-tahu").addEventListener("click",function(){tahu++;pos=(pos+1)%daftar.length;terbalik=false;tampil();});
+  document.getElementById("kartu-belum").addEventListener("click",function(){belum++;pos=(pos+1)%daftar.length;terbalik=false;tampil();});
+  tampil();
+})();
+
+/* Tebak tokoh */
+var HLH_TOKOH=[
+ {nama:"Gajah Mada",petunjuk:["Aku pejabat tinggi sebuah kerajaan besar di Jawa Timur.","Aku mengabdi pada masa Raja Hayam Wuruk.","Sumpahku yang terkenal dikenal dari kitab Pararaton."],pilihan:["Gajah Mada","Ken Arok","Raden Wijaya","Airlangga"]},
+ {nama:"Pangeran Diponegoro",petunjuk:["Aku bangsawan Yogyakarta yang memilih hidup sederhana.","Perang yang kupimpin berlangsung 1825–1830.","Aku ditangkap dan dibuang ke Makassar."],pilihan:["Sultan Agung","Pangeran Diponegoro","Tuanku Imam Bonjol","Pattimura"]},
+ {nama:"Raden Ajeng Kartini",petunjuk:["Aku perempuan bangsawan dari Jepara.","Surat-suratku diterbitkan menjadi buku Habis Gelap Terbitlah Terang.","Aku memperjuangkan pendidikan bagi perempuan."],pilihan:["Cut Nyak Dien","Dewi Sartika","Raden Ajeng Kartini","Martha Christina Tiahahu"]},
+ {nama:"Sultan Agung",petunjuk:["Aku raja sebuah kerajaan Islam besar di Jawa.","Aku menyatukan kalender Jawa dan Islam dalam kalender Sultan Agungan.","Pasukanku pernah menyerang Batavia."],pilihan:["Raden Patah","Sultan Agung","Sultan Hasanuddin","Sultan Iskandar Muda"]},
+ {nama:"Soekarno",petunjuk:["Aku mendirikan PNI pada 1927 dan pernah dibuang ke Ende dan Bengkulu.","Pada 1 Juni 1945 aku menyampaikan gagasan Pancasila di sidang BPUPKI.","Aku membacakan teks Proklamasi pada 17 Agustus 1945."],pilihan:["Mohammad Hatta","Soekarno","Sutan Sjahrir","Tan Malaka"]},
+ {nama:"Cut Nyak Dien",petunjuk:["Aku perempuan pejuang dari Aceh.","Aku melanjutkan perlawanan setelah suamiku, Teuku Umar, gugur.","Aku ditangkap Belanda pada 1905 dan dibuang ke Sumedang."],pilihan:["Cut Nyak Dien","Raden Ajeng Kartini","Dewi Sartika","Nyi Ageng Serang"]},
+ {nama:"Hayam Wuruk",petunjuk:["Aku raja Majapahit yang memerintah paling lama.","Mahapatihku bernama Gajah Mada.","Pada masaku Majapahit mencapai puncak kejayaan."],pilihan:["Raden Wijaya","Kertanegara","Hayam Wuruk","Jayanegara"]},
+ {nama:"Mohammad Hatta",petunjuk:["Aku ikut mendirikan Perhimpunan Indonesia di Belanda.","Aku dibawa pemuda ke Rengasdengklok bersama Soekarno.","Aku wakil presiden pertama dan dikenal sebagai Bapak Koperasi."],pilihan:["Mohammad Hatta","Ki Hajar Dewantara","Wahidin Sudirohusodo","Soepomo"]}
+];
+(function(){
+  var wadah=document.getElementById("tokoh-petunjuk");
+  if(!wadah)return;
+  var status=document.getElementById("tokoh-status");
+  var pilihanEl=document.getElementById("tokoh-pilihan");
+  var umpan=document.getElementById("tokoh-umpan");
+  var bBuka=document.getElementById("tokoh-buka");
+  var bLanjut=document.getElementById("tokoh-lanjut");
+  var urutan=hlhAcak(HLH_TOKOH),pos=0,dibuka=1,poin=0,selesai=false;
+  function tampil(){
+    var t=urutan[pos];selesai=false;dibuka=1;
+    status.textContent="Tokoh "+(pos+1)+" dari "+urutan.length+" · Poinmu: "+poin;
+    umpan.textContent="";bLanjut.hidden=true;bBuka.hidden=false;
+    gambarPetunjuk();gambarPilihan();
+  }
+  function gambarPetunjuk(){
+    var t=urutan[pos];wadah.innerHTML="";
+    for(var i=0;i<dibuka;i++){
+      var li=document.createElement("li");li.textContent=t.petunjuk[i];wadah.appendChild(li);
+    }
+    bBuka.textContent=dibuka>=3?"Semua petunjuk sudah dibuka":"Buka Petunjuk Berikutnya (poin turun)";
+    bBuka.disabled=dibuka>=3;
+  }
+  function gambarPilihan(){
+    var t=urutan[pos];pilihanEl.innerHTML="";
+    hlhAcak(t.pilihan).forEach(function(nama){
+      var b=document.createElement("button");
+      b.type="button";b.className="answer-button";b.textContent=nama;
+      b.addEventListener("click",function(){jawab(nama,b);});
+      pilihanEl.appendChild(b);
+    });
+  }
+  function jawab(nama,tombol){
+    if(selesai)return;selesai=true;
+    var t=urutan[pos];
+    var nilai=[30,20,10][dibuka-1];
+    pilihanEl.querySelectorAll("button").forEach(function(b){
+      b.disabled=true;
+      if(b.textContent===t.nama)b.classList.add("benar");
+    });
+    if(nama===t.nama){poin+=nilai;umpan.textContent="Benar! Tokohnya "+t.nama+". Kamu dapat "+nilai+" poin.";}
+    else{tombol.classList.add("salah");umpan.textContent="Belum tepat. Tokohnya adalah "+t.nama+".";}
+    status.textContent="Tokoh "+(pos+1)+" dari "+urutan.length+" · Poinmu: "+poin;
+    bBuka.hidden=true;bLanjut.hidden=false;
+    bLanjut.textContent=pos===urutan.length-1?"Main Lagi dari Awal":"Tokoh Berikutnya →";
+    bLanjut.focus();
+  }
+  bBuka.addEventListener("click",function(){if(dibuka<3){dibuka++;gambarPetunjuk();}});
+  bLanjut.addEventListener("click",function(){
+    pos++;
+    if(pos>=urutan.length){urutan=hlhAcak(HLH_TOKOH);pos=0;poin=0;}
+    tampil();
+  });
+  tampil();
+})();
+
+/* Urutkan peristiwa */
+var HLH_URUT=[
+ ["Prasasti Yupa Kutai dibuat","Abad ke-4–5 M"],
+ ["Prasasti Kedukan Bukit Sriwijaya","683 M"],
+ ["Raden Wijaya mendirikan Majapahit","1293 M"],
+ ["Portugis merebut Malaka","1511"],
+ ["VOC didirikan","1602"],
+ ["Tanam Paksa mulai diterapkan","1830"],
+ ["Budi Utomo didirikan","20 Mei 1908"],
+ ["Sumpah Pemuda diikrarkan","28 Oktober 1928"],
+ ["Proklamasi kemerdekaan Indonesia","17 Agustus 1945"]
+];
+(function(){
+  var daftarEl=document.getElementById("urut-daftar");
+  if(!daftarEl)return;
+  var status=document.getElementById("urut-status");
+  var hasil=document.getElementById("urut-hasil");
+  var pilihan=[],acak=[];
+  function mulai(){
+    pilihan=[];hasil.textContent="";
+    acak=hlhAcak(HLH_URUT.map(function(e,i){return {teks:e[0],tahun:e[1],urutan:i};}));
+    gambar();
+  }
+  function gambar(){
+    daftarEl.innerHTML="";
+    acak.forEach(function(e){
+      var b=document.createElement("button");
+      b.type="button";b.className="urut-item";
+      var idx=pilihan.indexOf(e.urutan);
+      if(idx>-1){
+        b.classList.add("dipilih");
+        var nomor=document.createElement("span");nomor.className="nomor-urut";nomor.textContent=idx+1;
+        b.appendChild(nomor);
+      }
+      b.appendChild(document.createTextNode(e.teks));
+      b.setAttribute("aria-pressed",idx>-1?"true":"false");
+      b.addEventListener("click",function(){
+        var i=pilihan.indexOf(e.urutan);
+        if(i>-1)pilihan.splice(i,1);else pilihan.push(e.urutan);
+        hasil.textContent="";gambar();
+      });
+      daftarEl.appendChild(b);
+    });
+    status.textContent="Sudah dipilih: "+pilihan.length+" dari "+HLH_URUT.length+" peristiwa.";
+  }
+  document.getElementById("urut-periksa").addEventListener("click",function(){
+    if(pilihan.length<HLH_URUT.length){
+      hasil.textContent="Pilih dulu semua "+HLH_URUT.length+" peristiwa, baru periksa.";
+      return;
+    }
+    var benar=0;
+    pilihan.forEach(function(u,i){if(u===i)benar++;});
+    daftarEl.querySelectorAll(".urut-item").forEach(function(b){
+      var teks=b.textContent.replace(/^\d+/,"");
+      var e=acak.filter(function(x){return x.teks===teks;})[0];
+      var posisi=pilihan.indexOf(e.urutan);
+      b.classList.add(posisi===e.urutan?"benar":"salah");
+      b.appendChild(document.createTextNode(" — "+e.tahun));
+      b.disabled=true;
+    });
+    hasil.textContent=benar===HLH_URUT.length?
+      "Sempurna! Semua "+benar+" peristiwa berurutan dengan benar. 🎉":
+      benar+" dari "+HLH_URUT.length+" posisi sudah benar. Tahun tiap peristiwa kini ditampilkan — pelajari, lalu acak ulang.";
+  });
+  document.getElementById("urut-ulang").addEventListener("click",mulai);
+  mulai();
+})();
+
+/* Latihan acak per bab (bank soal sama dengan kuis) */
+var HLH_SOAL_BAB=["hindu-buddha","hindu-buddha","hindu-buddha","hindu-buddha","hindu-buddha","hindu-buddha","praaksara","praaksara","islam","islam","islam","kolonialisme","kolonialisme","kolonialisme","hindu-buddha","praaksara","praaksara","proklamasi","kolonialisme","pergerakan","pergerakan","pergerakan","proklamasi","proklamasi","proklamasi"];
+(function(){
+  var mulaiBtn=document.getElementById("latihan-mulai");
+  if(!mulaiBtn||typeof questions==="undefined")return;
+  var pilih=document.getElementById("pilih-bab-latihan");
+  var soalEl=document.getElementById("latihan-soal");
+  var hasilEl=document.getElementById("latihan-hasil");
+  var terbaikEl=document.getElementById("latihan-terbaik");
+  var soal=[],pos=0,skor=0;
+  function tampilTerbaik(){
+    var t=hlhAmbil("hlh-terbaik-"+pilih.value,null);
+    terbaikEl.textContent=t===null?"":"Skor terbaikmu untuk pilihan ini: "+t+"/100.";
+  }
+  pilih.addEventListener("change",tampilTerbaik);tampilTerbaik();
+  mulaiBtn.addEventListener("click",function(){
+    var bab=pilih.value;
+    var bank=questions.filter(function(q,i){return bab==="semua"||HLH_SOAL_BAB[i]===bab;});
+    soal=hlhAcak(bank).slice(0,Math.min(10,bank.length));
+    pos=0;skor=0;hasilEl.innerHTML="";tampil();
+  });
+  function tampil(){
+    var q=soal[pos];
+    soalEl.innerHTML="<p>Soal "+(pos+1)+" dari "+soal.length+"</p>"+
+      '<div class="progress" aria-hidden="true"><div style="width:'+(pos/soal.length*100)+'%"></div></div>'+
+      "<h3></h3><div id='latihan-jawaban'></div><p id='latihan-umpan' aria-live='polite'></p>";
+    soalEl.querySelector("h3").textContent=q.q;
+    var wadah=document.getElementById("latihan-jawaban");
+    var opsi=hlhAcak(q.a.map(function(teks,i){return {teks:teks,benar:i===q.c};}));
+    opsi.forEach(function(o){
+      var b=document.createElement("button");
+      b.type="button";b.className="answer-button";b.textContent=o.teks;
+      b.addEventListener("click",function(){jawab(o,b);});
+      wadah.appendChild(b);
+    });
+  }
+  function jawab(o,tombol){
+    var q=soal[pos];
+    soalEl.querySelectorAll(".answer-button").forEach(function(b){
+      b.disabled=true;
+      if(b.textContent===q.a[q.c])b.classList.add("benar");
+    });
+    var umpan=document.getElementById("latihan-umpan");
+    if(o.benar){skor++;umpan.innerHTML="Benar! <span class='penjelasan'></span>";}
+    else{tombol.classList.add("salah");umpan.innerHTML="Belum tepat. Jawaban benar: "+q.a[q.c]+". <span class='penjelasan'></span>";}
+    umpan.querySelector(".penjelasan").textContent=q.e;
+    var lanjut=document.createElement("button");
+    lanjut.type="button";lanjut.className="btn";
+    lanjut.textContent=pos===soal.length-1?"Lihat Hasil":"Soal Berikutnya";
+    lanjut.addEventListener("click",function(){pos++;if(pos<soal.length)tampil();else selesai();});
+    soalEl.appendChild(lanjut);lanjut.focus();
+  }
+  function selesai(){
+    var nilai=Math.round(skor/soal.length*100);
+    soalEl.innerHTML="";
+    var kunci="hlh-terbaik-"+pilih.value;
+    var lama=hlhAmbil(kunci,null);
+    if(lama===null||nilai>lama)hlhSimpan(kunci,nilai);
+    hasilEl.innerHTML="<div class='panel-latihan'><h3>Latihan Selesai!</h3>"+
+      "<p style='font-size:2rem;color:var(--gold);margin:.3rem 0'>"+nilai+"/100</p>"+
+      "<p>Jawaban benar: "+skor+" dari "+soal.length+".</p></div>";
+    tampilTerbaik();
+  }
+})();

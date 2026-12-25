@@ -73,3 +73,47 @@ footer{text-align:center;padding:1.5rem;background:#050914;color:#94a3b8;border-
 .glosarium dt{color:var(--gold);font-weight:700;margin-top:.7rem}.glosarium dd{margin:.15rem 0 .4rem;color:var(--muted)}
 .bab-label{color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:.85rem}
 .table-wrap{overflow-x:auto}
+
+/* Interaktif: tema terang, toolbar, progres, latihan */
+html[data-tema="terang"]{--bg:#f8f5ee;--panel:#ffffff;--panel2:#f1e9d8;--text:#1c1917;--muted:#44403c;--gold:#92400e;--gold2:#b45309;--line:#d6cdb8;--ok:#15803d;--bad:#b91c1c;--focus:#0369a1}
+html[data-tema="terang"] header{background:linear-gradient(135deg,#fef3c7,#fde68a)}
+html[data-tema="terang"] nav{background:#fffbeb}
+html[data-tema="terang"] nav a:hover,html[data-tema="terang"] nav a[aria-current="page"]{background:#fde68a}
+html[data-tema="terang"] h3{color:#92400e}
+html[data-tema="terang"] .search input,html[data-tema="terang"] .search select{background:#fff}
+html[data-tema="terang"] .fakta,html[data-tema="terang"] .ringkasan{background:#dcfce7}
+html[data-tema="terang"] .legenda{background:#f3e8ff}
+html[data-tema="terang"] .refleksi,html[data-tema="terang"] .latihan{background:#e0f2fe}
+html[data-tema="terang"] .tujuan{background:#fef9c3}
+html[data-tema="terang"] .progress{background:#e7e5e4}
+html[data-tema="terang"] footer{background:#e7e0cf;color:#57534e}
+html[data-tema="terang"] .sorotan{background:linear-gradient(160deg,#fff,#fef3c7)}
+html[data-tema="terang"] .hero-teks h2{color:#fff}
+.toolbar{display:inline-flex;gap:.35rem;margin-left:.35rem}
+.toolbar button{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:.45rem .7rem;font-size:.95rem;cursor:pointer}
+.toolbar button:hover{border-color:var(--gold2)}
+#bilah-baca{position:fixed;top:0;left:0;height:4px;background:var(--gold);width:0;z-index:20}
+.badge-progres{display:inline-block;font-size:.8rem;border-radius:999px;padding:.05rem .6rem;margin:0 0 .4rem .4rem;border:1px solid var(--line);color:var(--muted)}
+.badge-progres.selesai{border-color:var(--ok);color:var(--ok);font-weight:700}
+.panel-progres{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin:2rem 0 0}
+.panel-progres label{display:flex;gap:.6rem;align-items:center;cursor:pointer;font-weight:600}
+.panel-progres input{width:1.3rem;height:1.3rem}
+.hasil-cari{list-style:none;margin:.6rem 0;padding:0}
+.hasil-cari li{margin:.35rem 0}
+.hasil-cari a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.6rem .9rem;text-decoration:none;color:var(--text)}
+.hasil-cari a:hover{border-color:var(--gold2)}
+.hasil-cari .bab-kecil{color:var(--gold);font-size:.85rem;font-weight:700}
+.panel-latihan{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.2rem;margin-top:1rem}
+.kontrol{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.flashcard{display:block;width:100%;min-height:190px;background:linear-gradient(150deg,var(--panel2),var(--panel));color:var(--text);border:2px solid var(--gold2);border-radius:16px;padding:1.6rem 1.2rem;cursor:pointer;text-align:center;font:inherit}
+.flashcard-sisi{display:block;font-size:1.35rem;font-weight:700;line-height:1.5}
+.flashcard-belakang{font-size:1.1rem;font-weight:400;color:var(--muted)}
+.flashcard-petunjuk{display:block;margin-top:1rem;font-size:.9rem;color:var(--gold)}
+.flashcard.terbalik{border-color:var(--ok)}
+.urut-item{display:block;width:100%;text-align:left;padding:.85rem 1rem;margin:.55rem 0;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;font-size:1rem;cursor:pointer}
+.urut-item.dipilih{border-color:var(--gold2)}
+.urut-item .nomor-urut{display:inline-block;min-width:1.7rem;height:1.7rem;line-height:1.7rem;text-align:center;border-radius:50%;background:var(--gold2);color:#fff;font-weight:700;margin-right:.6rem}
+.urut-item.benar{border-color:var(--ok)}
+.urut-item.salah{border-color:var(--bad)}
+#tokoh-petunjuk li{margin:.4rem 0;color:var(--muted)}
+#latihan-soal:not(:empty){background:var(--panel);padding:1.2rem;border:1px solid var(--line);border-radius:12px;margin-top:1rem}

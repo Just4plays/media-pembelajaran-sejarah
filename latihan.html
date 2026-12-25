@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Latihan interaktif sejarah Indonesia: kartu kilat, tebak tokoh, urutkan peristiwa, dan latihan acak per bab.">
+<title>Latihan Interaktif | History Learning Hub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke isi</a>
+<header><h1>HISTORY LEARNING HUB</h1><p>Belajar Sejarah, Memahami Masa Depan.</p></header>
+<nav aria-label="Navigasi utama"><a href="index.html">Beranda</a><a href="materi-praaksara.html">Praaksara</a><a href="materi-hindu-buddha.html">Hindu-Buddha</a><a href="materi-islam.html">Islam</a><a href="materi-kolonialisme.html">Kolonialisme</a><a href="materi-pergerakan-nasional.html">Pergerakan</a><a href="materi-pendudukan-jepang-proklamasi.html">Proklamasi</a><a href="garis-waktu.html">Garis Waktu</a><a href="latihan.html" aria-current="page">Latihan</a><a href="kuis.html">Kuis</a></nav>
+<main id="isi">
+
+<section><h2>Latihan Interaktif</h2>
+<p>Empat cara berlatih tanpa perlu akun. Skor terbaik dan progresmu tersimpan di perangkat ini saja, tidak dikirim ke mana pun.</p>
+<div class="grid">
+<div class="card"><h3>🃏 Kartu Kilat</h3><p>Istilah dan tokoh penting. Tebak dulu, ketuk kartu untuk membalik, lalu tandai sudah tahu atau belum.</p><a class="btn" href="#kartu-kilat">Main Kartu Kilat</a></div>
+<div class="card"><h3>🕵️ Tebak Tokoh</h3><p>Petunjuk dibuka bertahap. Makin sedikit petunjuk yang kamu pakai, makin besar poinmu.</p><a class="btn" href="#tebak-tokoh">Tebak Tokoh</a></div>
+<div class="card"><h3>🧩 Urutkan Peristiwa</h3><p>Ketuk delapan peristiwa dari yang paling awal sampai paling akhir, lalu periksa urutanmu.</p><a class="btn" href="#urut-peristiwa">Urutkan Peristiwa</a></div>
+<div class="card"><h3>🎲 Latihan Acak per Bab</h3><p>Soal dan pilihan jawaban diacak setiap kali. Pilih bab yang ingin kamu kuasai.</p><a class="btn" href="#latihan-acak">Latihan Acak</a></div>
+</div></section>
+
+<section id="kartu-kilat"><h2>🃏 Kartu Kilat Istilah &amp; Tokoh</h2>
+<div class="search">
+<label class="skip" for="filter-kartu">Saring kartu per bab</label>
+<select id="filter-kartu"><option value="semua">Semua bab</option><option value="praaksara">Bab 1 Praaksara</option><option value="hindu-buddha">Bab 2 Hindu-Buddha</option><option value="islam">Bab 3 Islam</option><option value="kolonialisme">Bab 4 Kolonialisme</option><option value="pergerakan">Bab 5 Pergerakan Nasional</option><option value="proklamasi">Bab 6 Jepang &amp; Proklamasi</option></select>
+<button type="button" class="btn" id="kartu-acak">🔀 Acak Kartu</button>
+</div>
+<p id="kartu-status" aria-live="polite"></p>
+<button type="button" id="kartu" class="flashcard" aria-label="Kartu kilat, ketuk untuk membalik">
+<span class="flashcard-sisi" id="kartu-depan"></span>
+<span class="flashcard-sisi flashcard-belakang" id="kartu-belakang" hidden></span>
+<span class="flashcard-petunjuk" id="kartu-petunjuk">Ketuk kartu untuk melihat jawaban</span>
+</button>
+<div class="kontrol">
+<button type="button" class="btn" id="kartu-sebelumnya">← Sebelumnya</button>
+<button type="button" class="btn" id="kartu-belum">Belum Tahu</button>
+<button type="button" class="btn" id="kartu-tahu">Sudah Tahu ✓</button>
+<button type="button" class="btn" id="kartu-berikutnya">Berikutnya →</button>
+</div>
+<p id="kartu-skor" aria-live="polite"></p></section>
+
+<section id="tebak-tokoh"><h2>🕵️ Tebak Tokoh dari Petunjuk</h2>
+<p>Petunjuk pertama bernilai 30 poin, kedua 20 poin, ketiga 10 poin. Buka petunjuk tambahan hanya kalau perlu.</p>
+<div class="panel-latihan">
+<p id="tokoh-status" aria-live="polite"></p>
+<ol id="tokoh-petunjuk"></ol>
+<button type="button" class="btn" id="tokoh-buka">Buka Petunjuk Berikutnya</button>
+<div id="tokoh-pilihan"></div>
+<p id="tokoh-umpan" aria-live="polite"></p>
+<button type="button" class="btn" id="tokoh-lanjut" hidden>Tokoh Berikutnya →</button>
+</div></section>
+
+<section id="urut-peristiwa"><h2>🧩 Urutkan Peristiwa</h2>
+<p>Ketuk peristiwa dari yang <strong>paling awal</strong> sampai yang <strong>paling akhir</strong>. Ketuk lagi untuk membatalkan pilihan terakhir yang salah tempat.</p>
+<div class="panel-latihan">
+<div id="urut-daftar"></div>
+<p id="urut-status" aria-live="polite"></p>
+<div class="kontrol">
+<button type="button" class="btn" id="urut-periksa">Periksa Urutan</button>
+<button type="button" class="btn" id="urut-ulang">🔀 Acak Ulang</button>
+</div>
+<p id="urut-hasil" aria-live="polite"></p>
+</div></section>
+
+<section id="latihan-acak"><h2>🎲 Latihan Acak per Bab</h2>
+<div class="search">
+<label class="skip" for="pilih-bab-latihan">Pilih bab latihan</label>
+<select id="pilih-bab-latihan"><option value="semua">Semua bab (10 soal)</option><option value="praaksara">Bab 1 Praaksara</option><option value="hindu-buddha">Bab 2 Hindu-Buddha</option><option value="islam">Bab 3 Islam</option><option value="kolonialisme">Bab 4 Kolonialisme</option><option value="pergerakan">Bab 5 Pergerakan Nasional</option><option value="proklamasi">Bab 6 Jepang &amp; Proklamasi</option></select>
+<button type="button" class="btn" id="latihan-mulai">Mulai Latihan</button>
+</div>
+<p id="latihan-terbaik" aria-live="polite"></p>
+<div id="latihan-soal"></div>
+<div id="latihan-hasil" aria-live="polite"></div></section>
+
+<div class="pager"><a class="btn" href="garis-waktu.html">← Garis Waktu</a><a class="btn" href="kuis.html">Kuis 25 Soal →</a></div>
+
+</main>
+<footer><p>History Learning Hub © 2026 — Media pembelajaran interaktif Sejarah Indonesia untuk siswa SMA.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
