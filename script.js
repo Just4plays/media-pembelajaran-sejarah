@@ -1,6 +1,6 @@
 "use strict";
 /* Pencarian & filter kartu materi (index) */
-(function(){
+(function(){try{
   var input=document.getElementById("cari-materi");
   var select=document.getElementById("filter-materi");
   var cards=document.querySelectorAll("[data-materi]");
@@ -21,10 +21,10 @@
   }
   if(input)input.addEventListener("input",saring);
   if(select)select.addEventListener("change",saring);
-})();
+}catch(e){}})();
 
 /* Filter garis waktu */
-(function(){
+(function(){try{
   var select=document.getElementById("filter-zaman");
   var items=document.querySelectorAll("[data-zaman]");
   if(!select||!items.length)return;
@@ -33,7 +33,7 @@
       li.style.display=(select.value==="semua"||li.getAttribute("data-zaman")===select.value)?"":"none";
     });
   });
-})();
+}catch(e){}})();
 
 /* Kuis */
 var questions=[
@@ -63,7 +63,7 @@ var questions=[
  {q:"BPUPKI bertugas terutama untuk?",a:["Memproklamasikan kemerdekaan","Merumuskan dasar negara dan UUD","Memimpin PETA","Berunding dengan Belanda"],c:1,e:"BPUPKI menyelidiki dan merumuskan persiapan kemerdekaan, termasuk dasar negara."},
  {q:"Proklamasi kemerdekaan Indonesia dibacakan pada?",a:["15 Agustus 1945","16 Agustus 1945","17 Agustus 1945","1 Juni 1945"],c:2,e:"Soekarno membacakan Proklamasi pada 17 Agustus 1945 di Jakarta."}
 ];
-(function(){
+(function(){try{
   var quiz=document.getElementById("quiz");
   var result=document.getElementById("result");
   if(!quiz)return;
@@ -109,7 +109,7 @@ var questions=[
     });
   }
   show();
-})();
+}catch(e){}})();
 
 /* Util bersama */
 function hlhSimpan(kunci,nilai){try{localStorage.setItem(kunci,JSON.stringify(nilai));}catch(e){}}
@@ -117,7 +117,7 @@ function hlhAmbil(kunci,bawaan){try{var v=localStorage.getItem(kunci);return v==
 function hlhAcak(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 
 /* Tema terang/gelap + ukuran huruf (tersimpan di perangkat) */
-(function(){
+(function(){try{
   var tema=hlhAmbil("hlh-tema","gelap");
   var font=hlhAmbil("hlh-font",100);
   function terapkan(){
@@ -139,10 +139,10 @@ function hlhAcak(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math
   bBesar.addEventListener("click",function(){font=Math.min(130,font+10);hlhSimpan("hlh-font",font);terapkan();});
   bar.appendChild(bTema);bar.appendChild(bKecil);bar.appendChild(bBesar);
   nav.appendChild(bar);
-})();
+}catch(e){}})();
 
 /* Bilah progres membaca */
-(function(){
+(function(){try{
   var bilah=document.createElement("div");bilah.id="bilah-baca";bilah.setAttribute("aria-hidden","true");
   document.body.appendChild(bilah);
   function perbarui(){
@@ -150,7 +150,7 @@ function hlhAcak(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math
     bilah.style.width=(maks>0?Math.min(100,window.scrollY/maks*100):0)+"%";
   }
   window.addEventListener("scroll",perbarui,{passive:true});perbarui();
-})();
+}catch(e){}})();
 
 /* Progres belajar per bab (localStorage) */
 var HLH_BAB={
@@ -161,7 +161,7 @@ var HLH_BAB={
  "materi-pergerakan-nasional.html":{id:"pergerakan",nama:"Bab 5 Pergerakan Nasional"},
  "materi-pendudukan-jepang-proklamasi.html":{id:"proklamasi",nama:"Bab 6 Jepang & Proklamasi"}
 };
-(function(){
+(function(){try{
   var progres=hlhAmbil("hlh-progres",{});
   var berkas=location.pathname.split("/").pop();
   var bab=HLH_BAB[berkas];
@@ -209,10 +209,10 @@ var HLH_BAB={
       }
     }
   }
-})();
+}catch(e){}})();
 
 /* Pencarian global isi materi (subbab) */
-(function(){
+(function(){try{
   var input=document.getElementById("cari-materi");
   var wadah=document.getElementById("hasil-cari-global");
   if(!input||!wadah)return;
@@ -286,7 +286,7 @@ var HLH_BAB={
     judul.innerHTML="<strong>Hasil pencarian isi materi:</strong>";
     wadah.appendChild(judul);wadah.appendChild(ul);
   });
-})();
+}catch(e){}})();
 
 /* Kartu kilat */
 var HLH_KARTU=[
@@ -321,7 +321,7 @@ var HLH_KARTU=[
  ["proklamasi","Rengasdengklok","Peristiwa 16 Agustus 1945: pemuda membawa Soekarno-Hatta agar segera memproklamasikan kemerdekaan."],
  ["proklamasi","Proklamasi","Pernyataan kemerdekaan Indonesia dibacakan Soekarno pada 17 Agustus 1945 di Jakarta."]
 ];
-(function(){
+(function(){try{
   var kartu=document.getElementById("kartu");
   if(!kartu)return;
   var depan=document.getElementById("kartu-depan");
@@ -353,7 +353,7 @@ var HLH_KARTU=[
   document.getElementById("kartu-tahu").addEventListener("click",function(){tahu++;pos=(pos+1)%daftar.length;terbalik=false;tampil();});
   document.getElementById("kartu-belum").addEventListener("click",function(){belum++;pos=(pos+1)%daftar.length;terbalik=false;tampil();});
   tampil();
-})();
+}catch(e){}})();
 
 /* Tebak tokoh */
 var HLH_TOKOH=[
@@ -366,7 +366,7 @@ var HLH_TOKOH=[
  {nama:"Hayam Wuruk",petunjuk:["Aku raja Majapahit yang memerintah paling lama.","Mahapatihku bernama Gajah Mada.","Pada masaku Majapahit mencapai puncak kejayaan."],pilihan:["Raden Wijaya","Kertanegara","Hayam Wuruk","Jayanegara"]},
  {nama:"Mohammad Hatta",petunjuk:["Aku ikut mendirikan Perhimpunan Indonesia di Belanda.","Aku dibawa pemuda ke Rengasdengklok bersama Soekarno.","Aku wakil presiden pertama dan dikenal sebagai Bapak Koperasi."],pilihan:["Mohammad Hatta","Ki Hajar Dewantara","Wahidin Sudirohusodo","Soepomo"]}
 ];
-(function(){
+(function(){try{
   var wadah=document.getElementById("tokoh-petunjuk");
   if(!wadah)return;
   var status=document.getElementById("tokoh-status");
@@ -420,7 +420,7 @@ var HLH_TOKOH=[
     tampil();
   });
   tampil();
-})();
+}catch(e){}})();
 
 /* Urutkan peristiwa */
 var HLH_URUT=[
@@ -434,7 +434,7 @@ var HLH_URUT=[
  ["Sumpah Pemuda diikrarkan","28 Oktober 1928"],
  ["Proklamasi kemerdekaan Indonesia","17 Agustus 1945"]
 ];
-(function(){
+(function(){try{
   var daftarEl=document.getElementById("urut-daftar");
   if(!daftarEl)return;
   var status=document.getElementById("urut-status");
@@ -488,11 +488,11 @@ var HLH_URUT=[
   });
   document.getElementById("urut-ulang").addEventListener("click",mulai);
   mulai();
-})();
+}catch(e){}})();
 
 /* Latihan acak per bab (bank soal sama dengan kuis) */
 var HLH_SOAL_BAB=["hindu-buddha","hindu-buddha","hindu-buddha","hindu-buddha","hindu-buddha","hindu-buddha","praaksara","praaksara","islam","islam","islam","kolonialisme","kolonialisme","kolonialisme","hindu-buddha","praaksara","praaksara","proklamasi","kolonialisme","pergerakan","pergerakan","pergerakan","proklamasi","proklamasi","proklamasi"];
-(function(){
+(function(){try{
   var mulaiBtn=document.getElementById("latihan-mulai");
   if(!mulaiBtn||typeof questions==="undefined")return;
   var pilih=document.getElementById("pilih-bab-latihan");
@@ -553,4 +553,4 @@ var HLH_SOAL_BAB=["hindu-buddha","hindu-buddha","hindu-buddha","hindu-buddha","h
       "<p>Jawaban benar: "+skor+" dari "+soal.length+".</p></div>";
     tampilTerbaik();
   }
-})();
+}catch(e){}})();
