@@ -633,3 +633,214 @@ var HLH_SOAL_BAB=["hindu-buddha","hindu-buddha","hindu-buddha","hindu-buddha","h
   }
 }catch(e){}})();
 
+
+/* ============================================================
+   UJIAN — KONFIGURASI GURU (satu tempat untuk diubah)
+   1) endpoint: tempel URL Web App Apps Script di antara tanda
+      kutip sesudah deploy (lihat PANDUAN-APPS-SCRIPT.md).
+      Kosong = nilai hanya tersimpan di perangkat siswa + CSV.
+   2) durasiMenit: waktu bawaan (siswa tetap bisa memilih).
+   3) jumlahSoal: banyak soal yang diambil acak dari bank soal.
+   Soal ujian diambil dari bank soal kuis di atas (variabel
+   "questions" + "HLH_SOAL_BAB"): bab berawalan "stl-" masuk
+   paket Tingkat Lanjut, sisanya paket Kelas X. Untuk mengganti
+   soal, ubah bank soal itu — kunci jawaban huruf "c" adalah
+   nomor opsi benar mulai dari 0.
+   ============================================================ */
+var HLH_UJIAN_CONFIG={
+  endpoint:"",
+  durasiMenit:30,
+  jumlahSoal:{"kelas-x":25,"tingkat-lanjut":15}
+};
+(function(){try{
+  var formulir=document.getElementById("ujian-formulir");
+  if(!formulir||typeof questions==="undefined"||typeof HLH_SOAL_BAB==="undefined")return;
+  var elNama=document.getElementById("ujian-nama");
+  var elKelas=document.getElementById("ujian-kelas");
+  var elAbsen=document.getElementById("ujian-absen");
+  var elPaket=document.getElementById("ujian-paket");
+  var elDurasi=document.getElementById("ujian-durasi");
+  var elGalat=document.getElementById("ujian-galat");
+  var lembar=document.getElementById("ujian-lembar");
+  var hasilEl=document.getElementById("ujian-hasil");
+  elDurasi.value=String(HLH_UJIAN_CONFIG.durasiMenit);
+  var soal=[],jawaban=[],pos=0,aktif=false,terkumpul=false;
+  var mulaiPada=null,batasPada=null,timerId=null,identitas=null,muatan=null;
+
+  function namaPaket(p){return p==="tingkat-lanjut"?"Sejarah Tingkat Lanjut Kelas XI":"Sejarah Indonesia Kelas X";}
+  function dua(n){return (n<10?"0":"")+n;}
+  function formatSisa(ms){
+    if(ms<0)ms=0;
+    var d=Math.floor(ms/1000);
+    return dua(Math.floor(d/60))+":"+dua(d%60);
+  }
+  function terjawab(){return jawaban.filter(function(j){return j!==null;}).length;}
+
+  document.getElementById("ujian-mulai").addEventListener("click",function(){
+    var nama=elNama.value.trim(),kelas=elKelas.value.trim(),absen=elAbsen.value.trim();
+    if(!nama||!kelas||!absen){
+      elGalat.textContent="Nama, kelas, dan nomor absen wajib diisi dulu.";
+      return;
+    }
+    elGalat.textContent="";
+    identitas={nama:nama,kelas:kelas,absen:absen,paket:elPaket.value};
+    var bank=questions.filter(function(q,i){
+      var tl=HLH_SOAL_BAB[i].indexOf("stl-")===0;
+      return identitas.paket==="tingkat-lanjut"?tl:!tl;
+    });
+    var jumlah=Math.min(HLH_UJIAN_CONFIG.jumlahSoal[identitas.paket]||bank.length,bank.length);
+    soal=hlhAcak(bank).slice(0,jumlah).map(function(q){
+      return {q:q.q,opsi:hlhAcak(q.a.map(function(teks,i){return {teks:teks,benar:i===q.c};}))};
+    });
+    jawaban=soal.map(function(){return null;});
+    pos=0;aktif=true;terkumpul=false;
+    mulaiPada=new Date();
+    batasPada=new Date(mulaiPada.getTime()+parseInt(elDurasi.value,10)*60000);
+    formulir.hidden=true;hasilEl.hidden=true;lembar.hidden=false;
+    document.getElementById("ujian-identitas").textContent=
+      identitas.nama+" · "+identitas.kelas+" · Absen "+identitas.absen+" · "+namaPaket(identitas.paket);
+    gambarNomor();tampil();
+    clearInterval(timerId);
+    timerId=setInterval(denyut,500);denyut();
+    lembar.scrollIntoView();
+  });
+
+  function denyut(){
+    var sisa=batasPada-new Date();
+    var t=document.getElementById("ujian-timer");
+    t.textContent=formatSisa(sisa);
+    t.classList.toggle("hampir-habis",sisa<=5*60000);
+    if(sisa<=0&&aktif){kumpul(true);}
+  }
+
+  function gambarNomor(){
+    var wadah=document.getElementById("ujian-nomor");
+    wadah.innerHTML="";
+    soal.forEach(function(_,i){
+      var b=document.createElement("button");
+      b.type="button";b.textContent=String(i+1);
+      b.setAttribute("aria-label","Soal nomor "+(i+1)+(jawaban[i]!==null?", sudah dijawab":", belum dijawab"));
+      if(jawaban[i]!==null)b.classList.add("terjawab");
+      if(i===pos)b.classList.add("aktif");
+      b.addEventListener("click",function(){pos=i;tampil();});
+      wadah.appendChild(b);
+    });
+    document.getElementById("ujian-progres").textContent=
+      "Terjawab "+terjawab()+" dari "+soal.length+" soal.";
+    document.getElementById("ujian-progres-isi").style.width=
+      (soal.length?terjawab()/soal.length*100:0)+"%";
+  }
+
+  function tampil(){
+    var q=soal[pos];
+    document.getElementById("ujian-posisi").textContent="Soal "+(pos+1)+" dari "+soal.length;
+    document.getElementById("ujian-soal").textContent=q.q;
+    var wadah=document.getElementById("ujian-opsi");
+    wadah.innerHTML="";
+    q.opsi.forEach(function(o,i){
+      var b=document.createElement("button");
+      b.type="button";b.className="answer-button";
+      b.textContent="ABCD"[i]+". "+o.teks;
+      b.setAttribute("aria-pressed",jawaban[pos]===i?"true":"false");
+      if(jawaban[pos]===i)b.classList.add("dipilih");
+      b.addEventListener("click",function(){jawaban[pos]=i;tampil();});
+      wadah.appendChild(b);
+    });
+    document.getElementById("ujian-sebelumnya").disabled=pos===0;
+    document.getElementById("ujian-berikutnya").disabled=pos===soal.length-1;
+    gambarNomor();
+  }
+  document.getElementById("ujian-sebelumnya").addEventListener("click",function(){if(pos>0){pos--;tampil();}});
+  document.getElementById("ujian-berikutnya").addEventListener("click",function(){if(pos<soal.length-1){pos++;tampil();}});
+
+  var konfirmasi=document.getElementById("ujian-konfirmasi");
+  document.getElementById("ujian-kumpul").addEventListener("click",function(){
+    var kosong=soal.length-terjawab();
+    document.getElementById("ujian-konfirmasi-teks").textContent=kosong>0?
+      "Masih ada "+kosong+" soal belum dijawab. Sesudah dikumpulkan, jawaban tidak bisa diubah.":
+      "Semua soal sudah dijawab. Sesudah dikumpulkan, jawaban tidak bisa diubah.";
+    konfirmasi.hidden=false;
+    konfirmasi.scrollIntoView();
+  });
+  document.getElementById("ujian-batal-kumpul").addEventListener("click",function(){konfirmasi.hidden=true;});
+  document.getElementById("ujian-ya-kumpul").addEventListener("click",function(){kumpul(false);});
+
+  window.addEventListener("beforeunload",function(e){
+    if(aktif&&!terkumpul){e.preventDefault();e.returnValue="";}
+  });
+
+  function csvDari(m){
+    function sel(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
+    var kepala=["id_ujian","nama","kelas","absen","paket","skor","benar","total_soal","mulai","selesai","durasi_detik","jawaban"];
+    var baris=[m.idUjian,m.nama,m.kelas,m.absen,m.paket,m.skor,m.benar,m.totalSoal,m.mulai,m.selesai,m.durasiDetik,m.jawaban];
+    return kepala.map(sel).join(",")+"\n"+baris.map(sel).join(",")+"\n";
+  }
+
+  function kumpul(otomatis){
+    if(terkumpul||!aktif)return;
+    terkumpul=true;aktif=false;
+    clearInterval(timerId);
+    konfirmasi.hidden=true;
+    var selesaiPada=new Date();
+    var benar=0;
+    var rincian=soal.map(function(q,i){
+      var pilih=jawaban[i]===null?null:q.opsi[jawaban[i]];
+      if(pilih&&pilih.benar)benar++;
+      return (i+1)+". "+(pilih?pilih.teks:"(kosong)")+(pilih&&pilih.benar?" ✓":" ✗");
+    });
+    var skor=soal.length?Math.round(benar/soal.length*100):0;
+    muatan={
+      idUjian:"UJ-"+mulaiPada.getTime().toString(36).toUpperCase()+"-"+Math.floor(Math.random()*1e6).toString(36).toUpperCase(),
+      nama:identitas.nama,kelas:identitas.kelas,absen:identitas.absen,
+      paket:namaPaket(identitas.paket),skor:skor,benar:benar,totalSoal:soal.length,
+      mulai:mulaiPada.toISOString(),selesai:selesaiPada.toISOString(),
+      durasiDetik:Math.round((selesaiPada-mulaiPada)/1000),
+      jawaban:rincian.join(" | ")
+    };
+    var riwayat=hlhAmbil("hlh-ujian-hasil",[]);
+    riwayat.push(muatan);hlhSimpan("hlh-ujian-hasil",riwayat);
+    lembar.hidden=true;hasilEl.hidden=false;
+    hasilEl.innerHTML="<h3>Ujian Selesai"+(otomatis?" (waktu habis)":"")+"</h3>"+
+      "<p class='ujian-skor'>"+skor+"/100</p>"+
+      "<p>"+identitas.nama+" · "+identitas.kelas+" · Absen "+identitas.absen+"<br>"+
+      namaPaket(identitas.paket)+" — jawaban benar "+benar+" dari "+soal.length+" soal.</p>"+
+      "<p class='ujian-status' id='ujian-status'>Mengirim nilai ke guru…</p>"+
+      "<div class='kontrol'><button type='button' class='btn' id='ujian-unduh-csv'>Unduh Bukti Nilai (CSV)</button></div>"+
+      "<p>Nilai juga tersimpan di perangkat ini. Unduh CSV sebagai bukti cadangan dan tunjukkan ke guru bila diminta.</p>";
+    hasilEl.scrollIntoView();
+    document.getElementById("ujian-unduh-csv").addEventListener("click",function(){
+      var blob=new Blob(["\ufeff"+csvDari(muatan)],{type:"text/csv;charset=utf-8"});
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download="nilai-"+muatan.nama.replace(/[^a-z0-9]+/gi,"-").toLowerCase()+"-"+muatan.idUjian+".csv";
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    });
+    kirim();
+  }
+
+  function kirim(){
+    var status=document.getElementById("ujian-status");
+    if(!HLH_UJIAN_CONFIG.endpoint){
+      status.textContent="⚠️ Pengiriman ke guru belum terhubung (guru belum memasang Apps Script). "+
+        "Nilai TIDAK hilang: tersimpan di perangkat ini dan bisa diunduh sebagai CSV untuk diserahkan ke guru.";
+      return;
+    }
+    var kontrol=("AbortController" in window)?new AbortController():null;
+    var batas=setTimeout(function(){if(kontrol)kontrol.abort();},20000);
+    fetch(HLH_UJIAN_CONFIG.endpoint,{
+      method:"POST",mode:"no-cors",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(muatan),
+      signal:kontrol?kontrol.signal:undefined
+    }).then(function(){
+      clearTimeout(batas);
+      status.textContent="✅ Nilai terkirim ke guru. Browser tidak dapat menampilkan balasan server, "+
+        "jadi simpan juga CSV-nya sebagai bukti sampai guru mengonfirmasi di Sheet.";
+    }).catch(function(){
+      clearTimeout(batas);
+      status.textContent="⚠️ Pengiriman ke guru gagal (jaringan/server). Nilai TIDAK hilang: "+
+        "tersimpan di perangkat ini — unduh CSV-nya dan serahkan ke guru.";
+    });
+  }
+}catch(e){}})();

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Halaman ujian Sejarah Kelas X dan Sejarah Tingkat Lanjut Kelas XI: soal acak, timer, nilai otomatis terkirim ke guru.">
+<title>Ujian | History Learning Hub</title>
+<link rel="stylesheet" href="style.css?v=20261226f">
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke isi</a>
+<header><h1>HISTORY LEARNING HUB</h1><p>Belajar Sejarah, Memahami Masa Depan.</p></header>
+<nav aria-label="Navigasi utama"><a href="index.html">Beranda</a><a href="materi-praaksara.html">Praaksara</a><a href="materi-hindu-buddha.html">Hindu-Buddha</a><a href="materi-islam.html">Islam</a><a href="materi-kolonialisme.html">Kolonialisme</a><a href="materi-pergerakan-nasional.html">Pergerakan</a><a href="materi-pendudukan-jepang-proklamasi.html">Proklamasi</a><a href="tingkat-lanjut.html">Tingkat Lanjut</a><a href="garis-waktu.html">Garis Waktu</a><a href="latihan.html">Latihan</a><a href="kuis.html">Kuis</a><a href="ujian.html" aria-current="page">Ujian</a></nav>
+<main id="isi">
+
+<section><h2>📝 Ujian Sejarah</h2>
+<p>Isi identitasmu dengan benar, pilih paket ujian, lalu ketuk <strong>Mulai Ujian</strong>. Urutan soal dan pilihan jawaban diacak untuk tiap siswa. Nilai dihitung otomatis dan dikirim ke guru sesudah kamu mengumpulkan.</p>
+<p class="fakta"><strong>Perhatian:</strong> jangan menutup atau memuat ulang halaman selama ujian berlangsung. Bila waktu habis, jawabanmu dikumpulkan otomatis.</p>
+
+<div class="panel-latihan" id="ujian-formulir">
+<h3>Identitas Siswa</h3>
+<label class="ujian-label" for="ujian-nama">Nama lengkap</label>
+<input class="ujian-input" id="ujian-nama" type="text" autocomplete="name" maxlength="80" placeholder="Contoh: Siti Rahmawati">
+<label class="ujian-label" for="ujian-kelas">Kelas</label>
+<input class="ujian-input" id="ujian-kelas" type="text" maxlength="30" placeholder="Contoh: X E 1 atau XI F 6">
+<label class="ujian-label" for="ujian-absen">Nomor absen</label>
+<input class="ujian-input" id="ujian-absen" type="number" min="1" max="60" inputmode="numeric" placeholder="Contoh: 12">
+<label class="ujian-label" for="ujian-paket">Paket ujian</label>
+<select class="ujian-input" id="ujian-paket">
+<option value="kelas-x">Sejarah Indonesia — Kelas X (25 soal)</option>
+<option value="tingkat-lanjut">Sejarah Tingkat Lanjut — Kelas XI (15 soal)</option>
+</select>
+<label class="ujian-label" for="ujian-durasi">Waktu pengerjaan</label>
+<select class="ujian-input" id="ujian-durasi">
+<option value="15">15 menit</option>
+<option value="30" selected>30 menit</option>
+<option value="45">45 menit</option>
+<option value="60">60 menit</option>
+</select>
+<p id="ujian-galat" class="ujian-galat" aria-live="polite"></p>
+<button type="button" class="btn" id="ujian-mulai">Mulai Ujian</button>
+</div>
+
+<div id="ujian-lembar" hidden>
+<div class="ujian-bilah">
+<span id="ujian-identitas"></span>
+<span id="ujian-timer" role="timer" aria-label="Sisa waktu">--:--</span>
+</div>
+<p id="ujian-progres" aria-live="polite"></p>
+<div class="progress" aria-hidden="true"><div id="ujian-progres-isi"></div></div>
+<div id="ujian-nomor" aria-label="Nomor soal"></div>
+<div class="panel-latihan">
+<p id="ujian-posisi"></p>
+<h3 id="ujian-soal"></h3>
+<div id="ujian-opsi"></div>
+<div class="kontrol">
+<button type="button" class="btn" id="ujian-sebelumnya">← Sebelumnya</button>
+<button type="button" class="btn" id="ujian-berikutnya">Berikutnya →</button>
+<button type="button" class="btn ujian-kumpul" id="ujian-kumpul">Kumpulkan</button>
+</div>
+</div>
+<div class="panel-latihan ujian-konfirmasi" id="ujian-konfirmasi" hidden>
+<h3>Yakin mau mengumpulkan?</h3>
+<p id="ujian-konfirmasi-teks"></p>
+<div class="kontrol">
+<button type="button" class="btn" id="ujian-batal-kumpul">Kembali Mengerjakan</button>
+<button type="button" class="btn ujian-kumpul" id="ujian-ya-kumpul">Ya, Kumpulkan</button>
+</div>
+</div>
+</div>
+
+<div class="panel-latihan" id="ujian-hasil" hidden aria-live="polite"></div>
+</section>
+<div class="pager"><a class="btn" href="kuis.html">← Kuis</a><a class="btn" href="index.html">Beranda →</a></div>
+
+</main>
+<footer><p>History Learning Hub © 2026 — Media pembelajaran interaktif Sejarah Indonesia untuk siswa SMA.</p></footer>
+<script src="script.js?v=20261226f"></script>
+</body>
+</html>

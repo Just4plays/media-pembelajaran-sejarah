@@ -22,6 +22,8 @@ Media pembelajaran interaktif Sejarah Indonesia Kelas X dan Sejarah Tingkat Lanj
 - `garis-waktu.html` — garis waktu interaktif Indonesia & dunia (bisa disaring per zaman)
 - `latihan.html` — latihan interaktif: kartu kilat 44 istilah/tokoh, tebak tokoh 12 dari petunjuk bertahap, urutkan 12 peristiwa Indonesia-dunia, latihan acak per bab dengan skor terbaik
 - `kuis.html` — kuis 40 soal (25 Kelas X + 15 Tingkat Lanjut) dengan umpan balik, penjelasan, dan skor
+- `ujian.html` — halaman ujian: identitas siswa, paket Kelas X (25 soal) / Tingkat Lanjut (15 soal) acak, timer, nilai otomatis; nilai dikirim ke Google Sheet guru lewat Apps Script (endpoint di `HLH_UJIAN_CONFIG` dalam `script.js`), cadangan CSV di perangkat siswa
+- `apps-script-nilai.gs` + `PANDUAN-APPS-SCRIPT.md` — kode penerima nilai dan panduan pasang Apps Script ke Drive langkah demi langkah
 - `style.css`, `script.js` — tampilan responsif dan logika interaktif
 
 ## Cara membuka
