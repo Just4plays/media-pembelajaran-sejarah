@@ -19,7 +19,7 @@ Media pembelajaran interaktif Sejarah Indonesia Kelas X dan Sejarah Tingkat Lanj
 - `stl-perang-dingin.html` — TL Bab 6 Perang Dingin dan Gerakan Non-Blok
 - `stl-kontemporer.html` — TL Bab 7 dunia kontemporer abad ke-21 dan Indonesia
 - Tiap bab (Kelas X dan Tingkat Lanjut) berisi tujuan, subbab, tabel, kotak Pembelajaran Mendalam (pemantik, dimensi profil lulusan, mindful/meaningful/joyful, proyek, refleksi), ringkasan, latihan, glosarium
-- `garis-waktu.html` — garis waktu gabungan Kelas X & Tingkat Lanjut satu urutan kronologis (saring per jalur/bab, bisa dicari)
+- `garis-waktu.html` — garis waktu sejarah memanjang satu urutan kronologis (saring per zaman/bab, bisa dicari)
 - `latihan.html` — latihan interaktif: kartu kilat 44 istilah/tokoh, tebak tokoh 12 dari petunjuk bertahap, urutkan 12 peristiwa Indonesia-dunia, latihan acak per bab dengan skor terbaik
 - `kuis.html` — kuis 40 soal (25 Kelas X + 15 Tingkat Lanjut) dengan umpan balik, penjelasan, dan skor
 - `ujian.html` — halaman ujian: identitas siswa, paket Kelas X (25 soal) / Tingkat Lanjut (15 soal) acak, timer, nilai otomatis; nilai dikirim ke Google Sheet guru lewat Apps Script (endpoint di `HLH_UJIAN_CONFIG` dalam `script.js`), cadangan CSV di perangkat siswa

@@ -23,10 +23,9 @@
   if(select)select.addEventListener("change",saring);
 }catch(e){}})();
 
-/* Filter garis waktu gabungan: jalur + zaman/bab + pencarian */
+/* Filter garis waktu: zaman/bab + pencarian */
 (function(){try{
   var cari=document.getElementById("cari-garis-waktu");
-  var jalur=document.getElementById("filter-jalur");
   var zaman=document.getElementById("filter-zaman");
   var items=document.querySelectorAll(".timeline [data-zaman]");
   var jumlah=document.getElementById("garis-waktu-jumlah");
@@ -34,12 +33,10 @@
   if(!items.length)return;
   function saring(){
     var q=cari?cari.value.toLowerCase():"";
-    var fj=jalur?jalur.value:"semua";
     var fz=zaman?zaman.value:"semua";
     var tampil=0;
     items.forEach(function(li){
-      var cocok=(fj==="semua"||li.getAttribute("data-jalur")===fj)
-        &&(fz==="semua"||li.getAttribute("data-zaman")===fz)
+      var cocok=(fz==="semua"||li.getAttribute("data-zaman")===fz)
         &&li.textContent.toLowerCase().indexOf(q)>-1;
       li.style.display=cocok?"":"none";
       if(cocok)tampil++;
@@ -48,7 +45,6 @@
     if(kosong)kosong.hidden=tampil>0;
   }
   if(cari)cari.addEventListener("input",saring);
-  if(jalur)jalur.addEventListener("change",saring);
   if(zaman)zaman.addEventListener("change",saring);
   saring();
 }catch(e){}})();
