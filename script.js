@@ -23,16 +23,34 @@
   if(select)select.addEventListener("change",saring);
 }catch(e){}})();
 
-/* Filter garis waktu */
+/* Filter garis waktu gabungan: jalur + zaman/bab + pencarian */
 (function(){try{
-  var select=document.getElementById("filter-zaman");
-  var items=document.querySelectorAll("[data-zaman]");
-  if(!select||!items.length)return;
-  select.addEventListener("change",function(){
+  var cari=document.getElementById("cari-garis-waktu");
+  var jalur=document.getElementById("filter-jalur");
+  var zaman=document.getElementById("filter-zaman");
+  var items=document.querySelectorAll(".timeline [data-zaman]");
+  var jumlah=document.getElementById("garis-waktu-jumlah");
+  var kosong=document.getElementById("garis-waktu-kosong");
+  if(!items.length)return;
+  function saring(){
+    var q=cari?cari.value.toLowerCase():"";
+    var fj=jalur?jalur.value:"semua";
+    var fz=zaman?zaman.value:"semua";
+    var tampil=0;
     items.forEach(function(li){
-      li.style.display=(select.value==="semua"||li.getAttribute("data-zaman")===select.value)?"":"none";
+      var cocok=(fj==="semua"||li.getAttribute("data-jalur")===fj)
+        &&(fz==="semua"||li.getAttribute("data-zaman")===fz)
+        &&li.textContent.toLowerCase().indexOf(q)>-1;
+      li.style.display=cocok?"":"none";
+      if(cocok)tampil++;
     });
-  });
+    if(jumlah)jumlah.textContent="Menampilkan "+tampil+" dari "+items.length+" peristiwa.";
+    if(kosong)kosong.hidden=tampil>0;
+  }
+  if(cari)cari.addEventListener("input",saring);
+  if(jalur)jalur.addEventListener("change",saring);
+  if(zaman)zaman.addEventListener("change",saring);
+  saring();
 }catch(e){}})();
 
 /* Kuis */
